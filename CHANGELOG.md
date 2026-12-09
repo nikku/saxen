@@ -6,6 +6,8 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 
 ___Note:__ Yet to be released changes appear here._
 
+## 12.1.0
+
 * `FEAT`: accept non-ASCII characters in element and attribute names ([#39](https://github.com/nikku/saxen/issues/39))
 
 ## 12.0.1
