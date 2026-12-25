@@ -636,6 +636,78 @@ describe('stream', function() {
       assert.deepEqual(perCodeUnit.events, whole.events);
     });
 
+
+    describe('should emit events before end', function() {
+
+      function collectOpenTags(chunks) {
+        var parser = new Parser();
+        var openTags = [];
+
+        parser.on('openTag', function(name) {
+          openTags.push(name);
+        });
+
+        chunks.forEach(function(chunk) {
+          parser.write(chunk);
+        });
+
+        return openTags;
+      }
+
+
+      it('for complete tokens', function() {
+
+        // when
+        var openTags = collectOpenTags([ '<root>', '<a />' ]);
+
+        // then
+        assert.deepEqual(openTags, [ 'root', 'a' ]);
+      });
+
+
+      it('for previously incomplete tokens', function() {
+
+        // when
+        var openTags = collectOpenTags([ '<root', '>', '<a /><b />' ]);
+
+        // then
+        assert.deepEqual(openTags, [ 'root', 'a', 'b' ]);
+      });
+
+    });
+
+
+    describe('should buffer long tokens in linear time', function() {
+
+      var size = 500000;
+
+      var documents = {
+        'tag': '<r ' + 'a="b" '.repeat(size / 30) + '/>',
+        'attribute value containing ">"': '<r a="' + '>'.repeat(size) + '"/>',
+        'comment containing ">"': '<r><!--' + '>'.repeat(size) + '--></r>',
+        'text': '<r>' + 'a'.repeat(size) + '</r>'
+      };
+
+      Object.keys(documents).forEach(function(name) {
+
+        it(name, function() {
+
+          // given
+          var xml = documents[name];
+
+          // when
+          var whole = collect([ xml ]);
+          var perCodeUnit = collect(xml.split(''));
+
+          // then
+          assert.equal(perCodeUnit.error, undefined);
+          assert.deepEqual(perCodeUnit.events, whole.events);
+        });
+
+      });
+
+    });
+
   });
 
 
@@ -709,6 +781,27 @@ describe('stream', function() {
 
       // then
       assert.deepEqual(openTags, [ 'a', 'b' ]);
+    });
+
+
+    it('should emit events before end after an incomplete stream', function() {
+
+      // given
+      var parser = new Parser();
+      var openTags = [];
+
+      parser.on('error', function() { });
+      parser.on('openTag', function(name) {
+        openTags.push(name);
+      });
+
+      parser.write('<incomplete').end();
+
+      // when
+      parser.write('<root>');
+
+      // then
+      assert.deepEqual(openTags, [ 'root' ]);
     });
 
 
