@@ -9,6 +9,7 @@ ___Note:__ Yet to be released changes appear here._
 * `FIX`: accept whitespace around `=` in attributes ([#51](https://github.com/nikku/saxen/pull/51))
 * `FIX`: handle removal of default namespace via `xmlns=""` ([#53](https://github.com/nikku/saxen/pull/53))
 * `FIX`: do not require declaration of `xml` prefix ([#52](https://github.com/nikku/saxen/pull/52))
+* `FIX`: compute parse context in linear time ([#54](https://github.com/nikku/saxen/pull/54), [`GHSA-889g-prhj-g2f8`](https://github.com/nikku/saxen/security/advisories/GHSA-889g-prhj-g2f8))
 
 ## 12.1.1
 
