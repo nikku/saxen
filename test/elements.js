@@ -2404,9 +2404,8 @@ describe('elements', function() {
 
   describe('namespace declaration scoping', function() {
 
-    // verify deeply nested declarations scale linearly
     // cf. https://github.com/nikku/saxen/security/advisories/GHSA-6w8c-5m3c-g2m8
-    it('should handle deeply nested namespace declarations', function() {
+    it('should handle deeply nested namespace declarations in linear time', function() {
 
       // given
       var depth = 3000;
