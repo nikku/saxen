@@ -11,6 +11,7 @@ ___Note:__ Yet to be released changes appear here._
 * `FIX`: do not require declaration of `xml` prefix ([#52](https://github.com/nikku/saxen/pull/52))
 * `FIX`: compute parse context in linear time ([#54](https://github.com/nikku/saxen/pull/54), [`GHSA-889g-prhj-g2f8`](https://github.com/nikku/saxen/security/advisories/GHSA-889g-prhj-g2f8))
 * `FIX`: report actual line and column for end of file errors ([#54](https://github.com/nikku/saxen/pull/54))
+* `FIX`: buffer incomplete tokens in linear time when streaming; events may be emitted later than the token completes ([#55](https://github.com/nikku/saxen/pull/55), [`GHSA-2pw6-w4hr-95jx`](https://github.com/nikku/saxen/security/advisories/GHSA-2pw6-w4hr-95jx))
 
 ## 12.1.1
 
