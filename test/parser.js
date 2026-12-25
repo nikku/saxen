@@ -30,6 +30,66 @@ describe('parser', function() {
   });
 
 
+  describe('context', function() {
+
+    it('should locate many lines in linear time', function() {
+
+      // given
+      var count = 20000;
+      var tag = '<root ' + 'a '.repeat(count) + '/>';
+
+      // when
+      var contexts = collectWarningContexts('\n'.repeat(count * 2) + tag);
+
+      // then
+      assert.equal(contexts.length, count);
+      assert.deepEqual(contexts[count - 1], {
+        line: count * 2,
+        column: 0,
+        data: tag
+      });
+    });
+
+
+    it('should locate long line in linear time', function() {
+
+      // given
+      var count = 20000;
+      var tag = '<root ' + 'a '.repeat(count) + '/>';
+
+      // when
+      var contexts = collectWarningContexts(tag + ' '.repeat(count * 500));
+
+      // then
+      assert.equal(contexts.length, count);
+      assert.deepEqual(contexts[count - 1], {
+        line: 0,
+        column: 0,
+        data: tag
+      });
+    });
+
+
+    function collectWarningContexts(xml) {
+      var parser = new Parser();
+      var contexts = [];
+
+      parser.on('openTag', function(name, getAttrs) {
+        getAttrs();
+      });
+
+      parser.on('warn', function(warning, getContext) {
+        contexts.push(getContext());
+      });
+
+      assert.ifError(parser.parse(xml));
+
+      return contexts;
+    }
+
+  });
+
+
   describe('#stop', function() {
 
     it('should ignore remaining input', function() {
