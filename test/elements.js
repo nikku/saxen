@@ -1107,6 +1107,29 @@ describe('elements', function() {
     ],
   });
 
+  // context at end of file
+  test({
+    xml: '<root>\n  <a />\n  b',
+    expect: [
+      [ 'openTag', 'root' ],
+      [ 'text', '\n  ' ],
+      [ 'openTag', 'a' ],
+      [ 'closeTag', 'a' ],
+      [ 'error', 'unexpected end of file', { line: 1, column: 7, data: '\n  b' } ],
+    ],
+  });
+
+  // context after last tag
+  test({
+    xml: '<root>\n</root>a',
+    expect: [
+      [ 'openTag', 'root' ],
+      [ 'text', '\n' ],
+      [ 'closeTag', 'root' ],
+      [ 'warn', 'non-whitespace outside of root node', { line: 1, column: 7, data: 'a' } ],
+    ],
+  });
+
   // context without whitespace
   test({
     xml: (
