@@ -12,7 +12,7 @@ import assert from 'node:assert';
  * @param {string[]} chunks
  * @param {Object} [options]
  *
- * @return {{ events: Array, error: Error }}
+ * @return {{ events: Array, contexts: Array, error: Error }}
  */
 function collect(chunks, options) {
   var parser = new Parser(options);
@@ -22,34 +22,44 @@ function collect(chunks, options) {
   }
 
   var events = [];
+  var contexts = [];
   var error;
 
-  parser.on('openTag', function(name, attrGetter, decodeEntities) {
+  parser.on('openTag', function(name, attrGetter, decodeEntities, selfClosing, getContext) {
     events.push([ 'openTag', name, attrGetter() ]);
+    contexts.push(getContext());
   });
-  parser.on('closeTag', function(name) {
+  parser.on('closeTag', function(name, decodeEntities, selfClosing, getContext) {
     events.push([ 'closeTag', name ]);
+    contexts.push(getContext());
   });
-  parser.on('text', function(value, decodeEntities) {
+  parser.on('text', function(value, decodeEntities, getContext) {
     events.push([ 'text', decodeEntities(value) ]);
+    contexts.push(getContext());
   });
-  parser.on('cdata', function(value) {
+  parser.on('cdata', function(value, getContext) {
     events.push([ 'cdata', value ]);
+    contexts.push(getContext());
   });
-  parser.on('comment', function(value) {
+  parser.on('comment', function(value, decodeEntities, getContext) {
     events.push([ 'comment', value ]);
+    contexts.push(getContext());
   });
-  parser.on('question', function(value) {
+  parser.on('question', function(value, getContext) {
     events.push([ 'question', value ]);
+    contexts.push(getContext());
   });
-  parser.on('attention', function(value) {
+  parser.on('attention', function(value, decodeEntities, getContext) {
     events.push([ 'attention', value ]);
+    contexts.push(getContext());
   });
-  parser.on('warn', function(warning) {
+  parser.on('warn', function(warning, getContext) {
     events.push([ 'warn', warning.message ]);
+    contexts.push(getContext());
   });
-  parser.on('error', function(err) {
+  parser.on('error', function(err, getContext) {
     error = err;
+    contexts.push(getContext());
   });
 
   chunks.forEach(function(chunk) {
@@ -58,7 +68,7 @@ function collect(chunks, options) {
 
   error = parser.end() || error;
 
-  return { events: events, error: error };
+  return { events: events, contexts: contexts, error: error };
 }
 
 
@@ -84,6 +94,7 @@ function collectChunked(xml) {
       chunks: chunks,
       result: {
         events: result.events,
+        contexts: result.contexts,
         error: result.error && result.error.message
       }
     };
@@ -588,7 +599,9 @@ describe('stream', function() {
         '<r><!-- a > b --><![CDATA[ c > d ]]><?pi e > f?><a v="g>h"/></r>',
         '<r><!--><a/>--><!---><a/>--><!----><?><a/>?></r>',
         '<!DOCTYPE r><r a="1>2">x</r>',
-        '<r><a v="unclosed></a></r>'
+        '<r><a v="unclosed></a></r>',
+        '\n<r>\n  <a v="1"\r\n w="2"/>x\r\ny\r<!--\n-->\n  <b/><c></r>',
+        '\nstray<r/>'
       ];
 
       documents.forEach(function(xml) {
@@ -702,6 +715,7 @@ describe('stream', function() {
           // then
           assert.equal(perCodeUnit.error, undefined);
           assert.deepEqual(perCodeUnit.events, whole.events);
+          assert.deepEqual(perCodeUnit.contexts, whole.contexts);
         });
 
       });
