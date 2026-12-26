@@ -110,14 +110,17 @@ parser.on('openTag', function(el, decodeEntities, selfClosing, getContext) {
 parser.parse('<root xmlns="http://foo-ns" id="1" />');
 ```
 
-__Caution!__ For performance reasons the exposed element is a simple view into the current parser state. Because of that, it will change with the parser advancing and cannot be cached. If you would like to retain a persistent copy of the values, create a shallow clone:
-
-```javascript
-parser.on('openTag', function(el) {
-  const copy = Object.assign({}, el);
-  // copy, ready to keep around
-});
-```
+> [!WARNING]
+> The exposed element is a view into the current parser state and changes as the parser advances. Treat it as read-only, and copy what you want to keep:
+>
+> ```javascript
+> parser.on('openTag', function(el) {
+>   const copy = Object.assign({}, el);
+>   // copy, ready to keep around
+> });
+> ```
+>
+> `el.ns` is not part of the copy; look up the prefixes you need instead.
 
 
 ## Streaming Mode
