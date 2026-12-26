@@ -71,6 +71,32 @@ describe('parser', function() {
       assert.deepEqual(openTags, [ 'ns0:a', 'ns0:b' ]);
     });
 
+
+    it('should reset parse context after stream', function() {
+
+      // given
+      var parser = new Parser();
+      var context;
+
+      parser.on('error', function() { });
+
+      parser.on('openTag', function(name, getAttrs, decodeEntities, selfClosing, getContext) {
+        context = getContext();
+      });
+
+      parser.write('<a>\n\n  <b').end();
+
+      // when
+      parser.parse('<c />');
+
+      // then
+      assert.deepEqual(context, {
+        line: 0,
+        column: 0,
+        data: '<c />'
+      });
+    });
+
   });
 
 

@@ -142,8 +142,6 @@ Chunks may split anywhere; the parser may buffer input before emitting the corre
 
 The `write` / `end` pair mirrors Node's [writable stream](https://nodejs.org/api/stream.html#class-streamwritable) contract, making it straightforward to wire the parser up as a stream sink.
 
-__Note:__ In streaming mode the parse context (`line` / `column`) is relative to the currently buffered input rather than the whole document.
-
 
 ## Non-Features
 
