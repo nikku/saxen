@@ -27,6 +27,50 @@ describe('parser', function() {
       assert.deepEqual(openTags, [ 'a', 'b' ]);
     });
 
+
+    it('should reset namespaces between parses', function() {
+
+      // given
+      var parser = new Parser();
+
+      parser.ns({ 'urn:foo': 'foo' });
+
+      var openTags = [];
+      parser.on('openTag', function(name) {
+        openTags.push(name);
+      });
+
+      parser.parse('<a:root xmlns:a="urn:1" />');
+
+      // when
+      parser.parse('<b:root xmlns:b="urn:1"><c:child xmlns:c="urn:foo" /></b:root>');
+
+      // then
+      assert.deepEqual(openTags, [ 'a:root', 'b:root', 'foo:child' ]);
+    });
+
+
+    it('should reset generated prefixes between parses', function() {
+
+      // given
+      var parser = new Parser();
+
+      parser.ns({});
+
+      var openTags = [];
+      parser.on('openTag', function(name) {
+        openTags.push(name);
+      });
+
+      parser.parse('<a xmlns="urn:1" />');
+
+      // when
+      parser.parse('<b xmlns="urn:2" />');
+
+      // then
+      assert.deepEqual(openTags, [ 'ns0:a', 'ns0:b' ]);
+    });
+
   });
 
 
