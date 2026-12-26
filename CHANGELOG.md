@@ -7,10 +7,12 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 ___Note:__ Yet to be released changes appear here._
 
 * `FIX`: access `el.ns` in proxy mode in constant time ([#62](https://github.com/nikku/saxen/pull/62), [`GHSA-f77r-vwxx-g7rx`](https://github.com/nikku/saxen/security/advisories/GHSA-f77r-vwxx-g7rx))
+* `FIX`: scale namespace declarations on many sibling elements linearly ([#62](https://github.com/nikku/saxen/pull/62), [`GHSA-f77r-vwxx-g7rx`](https://github.com/nikku/saxen/security/advisories/GHSA-f77r-vwxx-g7rx))
 
 ### Breaking Changes
 
 * In proxy mode `el.ns` reflects the current parser state and is no longer enumerable. Look up the prefixes you need while handling the element; copies of the element do not include it.
+* In proxy mode prefixes that are no longer in scope may remain in `el.ns` with an `undefined` value. Check the value, not `prefix in el.ns`.
 
 ## 12.2.0
 

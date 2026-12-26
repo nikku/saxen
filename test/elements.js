@@ -2456,6 +2456,31 @@ describe('elements', function() {
       }
 
 
+      it('in default mode', function() {
+
+        // given
+        var children = 200000;
+        var xml = createXml(children);
+
+        var parser = new Parser();
+
+        parser.ns({});
+
+        var count = 0;
+
+        parser.on('openTag', function() {
+          count++;
+        });
+
+        // when
+        var err = parser.parse(xml);
+
+        // then
+        assert.ifError(err);
+        assert.equal(count, children + 1);
+      });
+
+
       it('in proxy mode, accessing ns', function() {
 
         // given
