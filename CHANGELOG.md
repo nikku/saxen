@@ -6,6 +6,8 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FIX`: keep generated namespace prefixes unique across streamed chunks ([#57](https://github.com/nikku/saxen/pull/57), [`GHSA-mjcc-h86j-6wfj`](https://github.com/nikku/saxen/security/advisories/GHSA-mjcc-h86j-6wfj))
+
 ## 12.1.2
 
 * `FIX`: accept whitespace around `=` in attributes ([#51](https://github.com/nikku/saxen/pull/51))

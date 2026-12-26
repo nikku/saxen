@@ -958,6 +958,27 @@ describe('stream', function() {
       assert.deepEqual(perChar.events, whole.events);
     });
 
+
+    it('should generate unique prefixes across chunks', function() {
+
+      // given
+      var chunks = [ '<root><a xmlns="urn:1" />', '<a xmlns="urn:2" /></root>' ];
+
+      // when
+      var result = collect(chunks, { ns: {} });
+
+      // then
+      assert.equal(result.error, undefined);
+      assert.deepEqual(result.events, [
+        [ 'openTag', 'root', {} ],
+        [ 'openTag', 'ns0:a', { 'xmlns': 'urn:1' } ],
+        [ 'closeTag', 'ns0:a' ],
+        [ 'openTag', 'ns1:a', { 'xmlns': 'urn:2' } ],
+        [ 'closeTag', 'ns1:a' ],
+        [ 'closeTag', 'root' ]
+      ]);
+    });
+
   });
 
 
