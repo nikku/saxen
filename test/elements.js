@@ -2439,6 +2439,48 @@ describe('elements', function() {
       assert.equal(lastName, 'p' + (depth - 1) + ':e');
     });
 
+
+    describe('should handle many sibling namespace declarations in linear time', function() {
+
+      var declarations = '';
+      for (var i = 0; i < 10000; i++) {
+        declarations += ' xmlns:p' + i + '="urn:' + i + '"';
+      }
+
+      function createXml(children) {
+        return (
+          '<root' + declarations + '>' +
+            '<c xmlns:x="urn:x" />'.repeat(children) +
+          '</root>'
+        );
+      }
+
+
+      it('in proxy mode, accessing ns', function() {
+
+        // given
+        var xml = createXml(1000);
+
+        var parser = new Parser({ proxy: true });
+
+        parser.ns({});
+
+        var uris = new Set();
+
+        parser.on('openTag', function(el) {
+          uris.add(el.ns['x$uri']);
+        });
+
+        // when
+        var err = parser.parse(xml);
+
+        // then
+        assert.ifError(err);
+        assert.deepEqual([ ...uris ], [ undefined, 'urn:x' ]);
+      });
+
+    });
+
   });
 
 });

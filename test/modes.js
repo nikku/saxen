@@ -73,15 +73,6 @@ describe('modes', function() {
           xmlns: 'http://ns',
           foo: '&quot;'
         });
-
-        assert.deepEqual(clone.ns, {
-          'ns': 'ns',
-          'ns$uri': 'http://ns',
-          'xmlns': 'ns',
-          'xmlns$uri': 'http://ns',
-          'xml': 'xml',
-          'xml$uri': 'http://www.w3.org/XML/1998/namespace'
-        });
       });
 
       // when
@@ -92,7 +83,30 @@ describe('modes', function() {
     });
 
 
-    it('exposing stable ns snapshots', function() {
+    it('excluding ns from element copies', function() {
+
+      // given
+      var parser = new Parser({ proxy: true });
+
+      parser.ns({
+        'http://ns': 'ns'
+      });
+
+      var copy;
+
+      parser.on('openTag', function(el) {
+        copy = Object.assign({}, el);
+      });
+
+      // when
+      parser.parse('<root xmlns="http://ns" />');
+
+      // then
+      assert.deepEqual(Object.keys(copy), [ 'name', 'originalName', 'attrs' ]);
+    });
+
+
+    it('exposing namespaces in scope', function() {
 
       // given
       var parser = new Parser({ proxy: true });
@@ -102,13 +116,10 @@ describe('modes', function() {
         'urn:2': 'two'
       });
 
-      var captured, capturedAgain;
+      var scopes = {};
 
       parser.on('openTag', function(el) {
-        if (el.originalName === 'a:x') {
-          captured = el.ns;
-          capturedAgain = el.ns;
-        }
+        scopes[el.originalName] = { a: el.ns.a, b: el.ns.b };
       });
 
       // when
@@ -117,25 +128,16 @@ describe('modes', function() {
           '<a:x xmlns:b="urn:2">' +
             '<b:y />' +
           '</a:x>' +
+          '<a:z />' +
         '</root>'
       );
 
       // then
-      // snapshot is cached while matrix is unchanged
-      assert.strictEqual(captured, capturedAgain);
-
-      // captured snapshot remains valid after parse moved on
-      assert.deepEqual(captured, {
-        'one': 'one',
-        'one$uri': 'urn:1',
-        'two': 'two',
-        'two$uri': 'urn:2',
-        'a': 'one',
-        'a$uri': 'urn:1',
-        'b': 'two',
-        'b$uri': 'urn:2',
-        'xml': 'xml',
-        'xml$uri': 'http://www.w3.org/XML/1998/namespace'
+      assert.deepEqual(scopes, {
+        'root': { a: 'one', b: undefined },
+        'a:x': { a: 'one', b: 'two' },
+        'b:y': { a: 'one', b: 'two' },
+        'a:z': { a: 'one', b: undefined }
       });
     });
 
@@ -197,7 +199,7 @@ describe('modes', function() {
 
       parser.on('openTag', function(el) {
         if (el.originalName === 'a') {
-          ns = el.ns;
+          ns = Object.assign({}, el.ns);
         }
       });
 
@@ -259,7 +261,7 @@ describe('modes', function() {
         var ns = {};
 
         parser.on('openTag', function(el) {
-          ns[el.name] = el.ns;
+          ns[el.name] = Object.assign({}, el.ns);
         });
 
         parser.parse(xml);
@@ -267,6 +269,25 @@ describe('modes', function() {
         return ns;
       }
 
+    });
+
+
+    it('exposing empty ns without namespace handling', function() {
+
+      // given
+      var parser = new Parser({ proxy: true });
+
+      var ns;
+
+      parser.on('openTag', function(el) {
+        ns = el.ns;
+      });
+
+      // when
+      parser.parse('<root xmlns:a="urn:1" />');
+
+      // then
+      assert.deepEqual(ns, {});
     });
 
   });
