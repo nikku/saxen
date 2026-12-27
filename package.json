@@ -2,12 +2,13 @@
   "name": "saxen",
   "description": "A tiny, super fast, namespace aware sax-style XML parser written in plain JavaScript",
   "scripts": {
-    "all": "run-s lint test-coverage test-perf",
+    "all": "run-s lint test-coverage test-fuzz test-perf",
     "lint": "eslint .",
     "pretest": "run-s bundle",
     "bundle": "rollup -c --bundleConfigAsCjs",
     "test": "mocha test/*.js",
     "test-coverage": "c8 --reporter=lcov --reporter=html npm test",
+    "test-fuzz": "mocha test/fuzz/index.js",
     "test-perf": "node test/perf/index.cjs",
     "prepare": "run-s bundle"
   },
