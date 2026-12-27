@@ -1925,6 +1925,55 @@ describe('elements', function() {
   });
 
 
+  describe('should not resolve entities declared in the document', function() {
+
+    function collectValues(xml) {
+      var parser = new Parser();
+
+      var values = [];
+
+      parser.on('openTag', function(name, getAttrs, decodeEntities) {
+        values.push(decodeEntities(getAttrs().a));
+      });
+
+      parser.on('text', function(value, decodeEntities) {
+        values.push(decodeEntities(value));
+      });
+
+      parser.parse(xml);
+
+      return values;
+    }
+
+
+    it('custom', function() {
+
+      // given
+      var xml = '<!DOCTYPE r [<!ENTITY e "custom">]><r a="&e;">&e;</r>';
+
+      // when
+      var values = collectValues(xml);
+
+      // then
+      assert.deepEqual(values, [ '&e;', '&e;' ]);
+    });
+
+
+    it('external', function() {
+
+      // given
+      var xml = '<!DOCTYPE r [<!ENTITY e SYSTEM "' + import.meta.url + '">]><r a="&e;">&e;</r>';
+
+      // when
+      var values = collectValues(xml);
+
+      // then
+      assert.deepEqual(values, [ '&e;', '&e;' ]);
+    });
+
+  });
+
+
   describe('namespace declaration scoping', function() {
 
     // verify deeply nested declarations scale linearly
