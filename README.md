@@ -103,11 +103,11 @@ parser.ns({
 parser.on('openTag', function(el, decodeEntities, selfClosing, getContext) {
   el.originalName; // root
   el.name; // foo:root
-  el.attrs; // { 'xmlns:foo': ..., id: '1' }
-  el.ns; // { xmlns: 'foo', foo: 'foo', foo$uri: 'http://foo-ns', ... }
+  el.attrs; // { xmlns: 'http://foo-ns', id: '1' }
+  el.ns; // { xmlns: 'foo', xmlns$uri: 'http://foo-ns', foo: 'foo', foo$uri: 'http://foo-ns', ... }
 });
 
-parser.parse('<root xmlns:foo="http://foo-ns" id="1" />')
+parser.parse('<root xmlns="http://foo-ns" id="1" />');
 ```
 
 __Caution!__ For performance reasons the exposed element is a simple view into the current parser state. Because of that, it will change with the parser advancing and cannot be cached. If you would like to retain a persistent copy of the values, create a shallow clone:
