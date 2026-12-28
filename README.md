@@ -60,7 +60,7 @@ We support the following parse hooks:
 * `attention(str, decodeEntities, contextGetter)`
 * `question(str, contextGetter)`
 
-In contrast to `error`, `warn` receives recoverable errors, such as malformed attributes.
+In contrast to `error`, `warn` receives recoverable errors, such as malformed attributes. Without an `error` hook, errors are thrown.
 
 In [proxy mode](#proxy-mode), `openTag` and `closeTag` a view of the current element replaces the raw element name. In addition element attributes are not passed as a getter to `openTag`. Instead, they get exposed via the `element.attrs`:
 
