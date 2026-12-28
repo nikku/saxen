@@ -12,7 +12,7 @@ A tiny, super fast, namespace aware [sax-style](https://en.wikipedia.org/wiki/Si
 * (optional) entity decoding and attribute parsing
 * (optional) namespace aware
 * element / attribute normalization in namespaced mode
-* tiny (`2.6Kb` minified + gzipped)
+* tiny (less than `4KB` minified + gzipped)
 * [pretty damn fast](https://github.com/nikku/js-sax-parser-tests)
 
 
