@@ -110,8 +110,6 @@ parser.on('openTag', function(el, decodeEntities, selfClosing, getContext) {
 parser.parse('<root xmlns:foo="http://foo-ns" id="1" />')
 ```
 
-Proxy mode comes with a performance penelty of roughly five percent.
-
 __Caution!__ For performance reasons the exposed element is a simple view into the current parser state. Because of that, it will change with the parser advancing and cannot be cached. If you would like to retain a persistent copy of the values, create a shallow clone:
 
 ```javascript
