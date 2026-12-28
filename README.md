@@ -145,7 +145,7 @@ __Note:__ In streaming mode the parse context (`line` / `column`) is relative to
 
 ## Non-Features
 
-`/saxen/` lacks some features known in other XML parsers such as [sax-js](https://github.com/isaacs/sax-js):
+`/saxen/` lacks some features known in other XML parsers:
 
 * no support for parsing loose documents, such as arbitrary HTML snippets
 * no support for text trimming
