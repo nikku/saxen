@@ -122,7 +122,7 @@ parser.on('openTag', function(el) {
 
 ## Streaming Mode
 
-Instead of parsing a complete document via `parse`, you may feed the parser XML in chunks via `write` and signal the end of the stream via `end`. This allows you to process huge documents in a memory efficient, step by step manner:
+Instead of parsing a complete document via `parse`, you may feed the parser XML in chunks via `write` and signal the end of the stream via `end`. This allows you to process documents step by step, without loading them as a whole:
 
 ```javascript
 const parser = new Parser();
