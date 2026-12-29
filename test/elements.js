@@ -1248,6 +1248,27 @@ describe('elements', function() {
     ],
   });
 
+  // implicitly declared <xml> prefix
+  test({
+    xml: '<foo xmlns="http://xxx" xml:lang="en"><bar xml:space="preserve"/></foo>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'ns0:foo', { 'xml:lang': 'en' } ],
+      [ 'openTag', 'ns0:bar', { 'xml:space': 'preserve' } ],
+      [ 'closeTag', 'ns0:bar' ],
+      [ 'closeTag', 'ns0:foo' ],
+    ],
+  });
+
+  test({
+    parser: new Parser().ns({ 'http://www.w3.org/XML/1998/namespace': 'x' }),
+    xml: '<foo xml:lang="en"/>',
+    expect: [
+      [ 'openTag', 'foo', { 'x:lang': 'en' } ],
+      [ 'closeTag', 'foo' ],
+    ],
+  });
+
   // illegal namespace prefix
   test({
     xml: (
