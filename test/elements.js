@@ -1147,6 +1147,40 @@ describe('elements', function() {
     ],
   });
 
+  // default namespace un-declaration
+  test({
+    xml: (
+      '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:a="http://www.w3.org/2005/Atom">' +
+        '<plain xmlns="" a:id="A" id="B"><child/><a:link/></plain>' +
+        '<link/>' +
+      '</feed>'
+    ),
+    ns: true,
+    expect: [
+      [ 'openTag', 'atom:feed' ],
+      [ 'openTag', 'plain', { xmlns: '', 'atom:id': 'A', id: 'B' } ],
+      [ 'openTag', 'child' ],
+      [ 'closeTag', 'child' ],
+      [ 'openTag', 'atom:link' ],
+      [ 'closeTag', 'atom:link' ],
+      [ 'closeTag', 'plain' ],
+      [ 'openTag', 'atom:link' ],
+      [ 'closeTag', 'atom:link' ],
+      [ 'closeTag', 'atom:feed' ],
+    ],
+  });
+
+  test({
+    xml: '<root xmlns=""><child xmlns="http://foo"/></root>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'root' ],
+      [ 'openTag', 'ns0:child' ],
+      [ 'closeTag', 'ns0:child' ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
   // test namespace attribute exposure
   test({
     xml: (
