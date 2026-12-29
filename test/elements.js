@@ -718,6 +718,34 @@ describe('elements', function() {
   });
 
   // attributes / warnings / missing quoting
+  // whitespace around "="
+  test({
+    xml: '<root a = "A" b= \'B\' c\n=\t"C" d="D"/>',
+    expect: [
+      [ 'openTag', 'root', { a: 'A', b: 'B', c: 'C', d: 'D' } ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
+  test({
+    xml: '<root xmlns = "http://www.w3.org/2005/Atom" xmlns:m\n= "http://search.yahoo.com/mrss/" m:a ="A"/>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'atom:root', { 'media:a': 'A' } ],
+      [ 'closeTag', 'atom:root' ],
+    ],
+  });
+
+  test({
+    xml: '<root attr1 attr2 = value a = "B"/>',
+    expect: [
+      [ 'warn', 'missing attribute value' ],
+      [ 'warn', 'missing attribute value quotes' ],
+      [ 'openTag', 'root', { attr1: undefined, attr2: undefined, a: 'B' } ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
   test({
     xml: '<root attr1=value a="B" />',
     expect: [
