@@ -691,6 +691,42 @@ describe('stream', function() {
 
   describe('reuse', function() {
 
+    it('should stop across writes', function() {
+
+      // given
+      var parser = new Parser();
+      var openTags = [];
+      var errors = [];
+
+      parser.on('openTag', function(name) {
+        openTags.push(name);
+
+        if (name === 'b') {
+          parser.stop();
+        }
+      });
+
+      parser.on('error', function(err) {
+        errors.push(err);
+      });
+
+      // when
+      var error = parser.write('<a><b/><c/>').write('<d/>').write('</a>').end();
+
+      // then
+      assert.equal(error, null);
+      assert.deepEqual(errors, []);
+      assert.deepEqual(openTags, [ 'a', 'b' ]);
+
+      // but when
+      // starting over
+      parser.write('<e/>').end();
+
+      // then
+      assert.deepEqual(openTags, [ 'a', 'b', 'e' ]);
+    });
+
+
     it('should reset state between streams', function() {
 
       // given
