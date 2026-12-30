@@ -585,6 +585,7 @@ describe('stream', function() {
         '<r><a v="x><b/>y"/></r>',
         "<r><a v='x>\"<b/>y'/></r>",
         '<r><!-- a > b --><![CDATA[ c > d ]]><?pi e > f?><a v="g>h"/></r>',
+        '<r><!--><a/>--><!---><a/>--><!----><?><a/>?></r>',
         '<!DOCTYPE r><r a="1>2">x</r>',
         '<r><a v="unclosed></a></r>'
       ];
