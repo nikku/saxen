@@ -54,4 +54,35 @@ describe('decode', function() {
       '\t\n\r \uD7FF\uE000\uFFFD\u{10000}\u{10FFFF}&#0;');
   });
 
+
+  it('should keep out of range character references', function() {
+
+    // given
+    var outOfRange = '&#x110000;&#1114112;&#' + '9'.repeat(400) + ';';
+
+    // when
+    var decoded = decode(outOfRange + '&lt;');
+
+    // then
+    assert.equal(decoded, outOfRange + '<');
+  });
+
+
+  it('should keep out of range character references in comments', function() {
+
+    // given
+    var parser = new Parser();
+    var comments = [];
+
+    parser.on('comment', function(value, decodeEntities) {
+      comments.push(decodeEntities(value));
+    });
+
+    // when
+    parser.parse('<root><!--&#x110000;--></root>');
+
+    // then
+    assert.deepEqual(comments, [ '&#x110000;' ]);
+  });
+
 });
