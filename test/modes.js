@@ -34,7 +34,9 @@ describe('modes', function() {
           'ns': 'ns',
           'ns$uri': 'http://ns',
           'xmlns': 'ns',
-          'xmlns$uri': 'http://ns'
+          'xmlns$uri': 'http://ns',
+          'xml': 'xml',
+          'xml$uri': 'http://www.w3.org/XML/1998/namespace'
         });
 
         assert.equal(decodeEntities(el.attrs.foo), '"');
@@ -76,7 +78,9 @@ describe('modes', function() {
           'ns': 'ns',
           'ns$uri': 'http://ns',
           'xmlns': 'ns',
-          'xmlns$uri': 'http://ns'
+          'xmlns$uri': 'http://ns',
+          'xml': 'xml',
+          'xml$uri': 'http://www.w3.org/XML/1998/namespace'
         });
       });
 
@@ -129,7 +133,57 @@ describe('modes', function() {
         'a': 'one',
         'a$uri': 'urn:1',
         'b': 'two',
-        'b$uri': 'urn:2'
+        'b$uri': 'urn:2',
+        'xml': 'xml',
+        'xml$uri': 'http://www.w3.org/XML/1998/namespace'
+      });
+    });
+
+
+    it('exposing implicitly declared <xml> namespace', function() {
+
+      // given
+      var parser = new Parser({ proxy: true }).ns();
+
+      var ns;
+
+      parser.on('openTag', function(el) {
+        ns = el.ns;
+      });
+
+      // when
+      parser.parse('<root xml:lang="en" />');
+
+      // then
+      assert.deepEqual(ns, {
+        'xml': 'xml',
+        'xml$uri': 'http://www.w3.org/XML/1998/namespace'
+      });
+    });
+
+
+    it('exposing remapped <xml> namespace', function() {
+
+      // given
+      var parser = new Parser({ proxy: true }).ns({
+        'http://www.w3.org/XML/1998/namespace': 'x'
+      });
+
+      var ns;
+
+      parser.on('openTag', function(el) {
+        ns = el.ns;
+      });
+
+      // when
+      parser.parse('<root xml:lang="en" />');
+
+      // then
+      assert.deepEqual(ns, {
+        'x': 'x',
+        'x$uri': 'http://www.w3.org/XML/1998/namespace',
+        'xml': 'x',
+        'xml$uri': 'http://www.w3.org/XML/1998/namespace'
       });
     });
 

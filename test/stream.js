@@ -896,7 +896,9 @@ describe('stream', function() {
             'foo': 'foo',
             'foo$uri': 'http://foo',
             'xmlns': 'foo',
-            'xmlns$uri': 'http://foo'
+            'xmlns$uri': 'http://foo',
+            'xml': 'xml',
+            'xml$uri': 'http://www.w3.org/XML/1998/namespace'
           },
           true
         ],
