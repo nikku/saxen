@@ -126,6 +126,58 @@ describe('elements', function() {
     ],
   });
 
+  // closing delimiter overlapping the opening one
+  test({
+    xml: '<a><!--><b/>--><!---><b/>--></a>',
+    expect: [
+      [ 'openTag', 'a' ],
+      [ 'comment', '><b/>' ],
+      [ 'comment', '-><b/>' ],
+      [ 'closeTag', 'a' ],
+    ],
+  });
+
+  test({
+    xml: '<a><!----><b/></a>',
+    expect: [
+      [ 'openTag', 'a' ],
+      [ 'comment', '' ],
+      [ 'openTag', 'b' ],
+      [ 'closeTag', 'b' ],
+      [ 'closeTag', 'a' ],
+    ],
+  });
+
+  test({
+    xml: '<!-->',
+    expect: [
+      [ 'error', 'unclosed comment' ],
+    ],
+  });
+
+  test({
+    xml: '<!--->',
+    expect: [
+      [ 'error', 'unclosed comment' ],
+    ],
+  });
+
+  test({
+    xml: '<a><?><b/>?></a>',
+    expect: [
+      [ 'openTag', 'a' ],
+      [ 'question', '<?><b/>?>' ],
+      [ 'closeTag', 'a' ],
+    ],
+  });
+
+  test({
+    xml: '<?>',
+    expect: [
+      [ 'error', 'unclosed question' ],
+    ],
+  });
+
   test({
     xml: '</a>',
     expect: [
