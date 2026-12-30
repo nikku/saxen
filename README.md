@@ -104,7 +104,7 @@ parser.on('openTag', function(el, decodeEntities, selfClosing, getContext) {
   el.originalName; // root
   el.name; // foo:root
   el.attrs; // { 'xmlns:foo': ..., id: '1' }
-  el.ns; // { xmlns: 'foo', foo: 'foo', foo$uri: 'http://foo-ns' }
+  el.ns; // { xmlns: 'foo', foo: 'foo', foo$uri: 'http://foo-ns', ... }
 });
 
 parser.parse('<root xmlns:foo="http://foo-ns" id="1" />')

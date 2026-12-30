@@ -1450,6 +1450,67 @@ describe('elements', function() {
     ],
   });
 
+  // implicitly declared <xml> prefix
+  test({
+    xml: '<foo xmlns="http://xxx" xml:lang="en"><bar xml:space="preserve"/></foo>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'ns0:foo', { xmlns: 'http://xxx', 'xml:lang': 'en' }, false ],
+      [ 'openTag', 'ns0:bar', { 'xml:space': 'preserve' }, true ],
+      [ 'closeTag', 'ns0:bar', true ],
+      [ 'closeTag', 'ns0:foo', false ],
+    ],
+  });
+
+  test({
+    xml: '<xml:foo/>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'xml:foo', {}, true ],
+      [ 'closeTag', 'xml:foo', true ],
+    ],
+  });
+
+  // implicitly declared <xml> prefix, mapped via #ns
+  test({
+    parser: new Parser().ns({ 'http://www.w3.org/XML/1998/namespace': 'x' }),
+    xml: '<xml:foo xml:lang="en"/>',
+    expect: [
+      [ 'openTag', 'x:foo', { 'x:lang': 'en' }, true ],
+      [ 'closeTag', 'x:foo', true ],
+    ],
+  });
+
+  // implicitly declared <xml> prefix, <xml> mapped to other namespace via #ns
+  test({
+    parser: new Parser().ns({ 'http://www.w3.org/XML/1998/namespace': 'x', 'urn:other': 'xml' }),
+    xml: '<xml:foo xml:lang="en"/>',
+    expect: [
+      [ 'openTag', 'x:foo', { 'x:lang': 'en' }, true ],
+      [ 'closeTag', 'x:foo', true ],
+    ],
+  });
+
+  // other prefix bound to <xml> namespace
+  test({
+    xml: '<foo xmlns:q="http://www.w3.org/XML/1998/namespace" q:lang="en"/>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'foo', { 'xmlns:q': 'http://www.w3.org/XML/1998/namespace', 'xml:lang': 'en' }, true ],
+      [ 'closeTag', 'foo', true ],
+    ],
+  });
+
+  // explicitly declared <xml> prefix
+  test({
+    xml: '<foo xmlns:xml="http://www.w3.org/XML/1998/namespace" xml:lang="en"/>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'foo', { 'xmlns:xml': 'http://www.w3.org/XML/1998/namespace', 'xml:lang': 'en' }, true ],
+      [ 'closeTag', 'foo', true ],
+    ],
+  });
+
   // illegal namespace prefix
   test({
     xml: (
