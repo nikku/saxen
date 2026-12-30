@@ -6,6 +6,8 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 
 ___Note:__ Yet to be released changes appear here._
 
+## 12.1.1
+
 * `FIX`: do not end comments and processing instructions within their opening delimiter ([#48](https://github.com/nikku/saxen/pull/48/changes), [`GHSA-jc65-9835-xxfv`](https://github.com/nikku/saxen/security/advisories/GHSA-jc65-9835-xxfv))
 * `FIX`: ignore remaining streamed input after `parser.stop()` ([#50](https://github.com/nikku/saxen/pull/50))
 * `FIX`: do not throw when decoding out of range character references ([#49](https://github.com/nikku/saxen/pull/49))
