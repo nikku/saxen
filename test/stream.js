@@ -979,6 +979,31 @@ describe('stream', function() {
       ]);
     });
 
+
+    it('should keep attributes with overly long prefixes across chunks', function() {
+
+      // given
+      var p = 'p'.repeat(65),
+          q = 'q'.repeat(65);
+
+      var chunks = [
+        `<root xmlns:${ p }="urn:a">`,
+        `<child xmlns:${ q }="urn:b" ${ p }:id="A" ${ q }:id="B" /></root>`
+      ];
+
+      // when
+      var result = collect(chunks, { ns: {} });
+
+      // then
+      assert.equal(result.error, undefined);
+      assert.deepEqual(result.events, [
+        [ 'openTag', 'root', { [`xmlns:${ p }`]: 'urn:a' } ],
+        [ 'openTag', 'child', { [`xmlns:${ q }`]: 'urn:b', 'ns0:id': 'A', 'ns1:id': 'B' } ],
+        [ 'closeTag', 'child' ],
+        [ 'closeTag', 'root' ]
+      ]);
+    });
+
   });
 
 

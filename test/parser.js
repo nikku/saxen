@@ -134,6 +134,36 @@ describe('parser', function() {
   });
 
 
+  describe('namespaces', function() {
+
+    it('should normalize names with long prefix in linear time', function() {
+
+      // given
+      var count = 4000;
+      var attrs = '';
+
+      for (var i = 0; i < count; i++) {
+        attrs += ' a:b' + i + '=""';
+      }
+
+      var parser = new Parser().ns();
+      var names;
+
+      parser.on('openTag', function(name, getAttrs) {
+        names = Object.keys(getAttrs());
+      });
+
+      // when
+      parser.parse('<root xmlns:' + 'p'.repeat(32000) + '="urn:a" xmlns:a="urn:a"' + attrs + ' />');
+
+      // then
+      assert.equal(names.length, count + 2);
+      assert.equal(names[count + 1], 'ns0:b' + (count - 1));
+    });
+
+  });
+
+
   describe('#stop', function() {
 
     it('should ignore remaining input', function() {

@@ -9,6 +9,7 @@ ___Note:__ Yet to be released changes appear here._
 * `FIX`: keep generated namespace prefixes unique across streamed chunks ([#57](https://github.com/nikku/saxen/pull/57), [`GHSA-mjcc-h86j-6wfj`](https://github.com/nikku/saxen/security/advisories/GHSA-mjcc-h86j-6wfj))
 * `FIX`: do not carry over namespaces between documents ([#57](https://github.com/nikku/saxen/pull/57), [`GHSA-mjcc-h86j-6wfj`](https://github.com/nikku/saxen/security/advisories/GHSA-mjcc-h86j-6wfj))
 * `FIX`: ensure reported namespace prefixes are unique per document; a prefix re-used for another namespace is reported as `nsN` ([#58](https://github.com/nikku/saxen/pull/58), [`GHSA-mjcc-h86j-6wfj`](https://github.com/nikku/saxen/security/advisories/GHSA-mjcc-h86j-6wfj))
+* `FIX`: shorten overly long namespace prefixes, unless registered via `parser.ns(...)` ([#56](https://github.com/nikku/saxen/pull/56), [`GHSA-f47r-pw2j-h6px`](https://github.com/nikku/saxen/security/advisories/GHSA-f47r-pw2j-h6px))
 
 ## 12.1.2
 
