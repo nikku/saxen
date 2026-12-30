@@ -1627,6 +1627,90 @@ describe('elements', function() {
     ],
   });
 
+  // long ns prefix
+  test({
+    xml: `<${ 'p'.repeat(64) }:foo xmlns:${ 'p'.repeat(64) }="http://foo" />`,
+    ns: true,
+    expect: [
+      [ 'openTag', 'p'.repeat(64) + ':foo' ],
+      [ 'closeTag', 'p'.repeat(64) + ':foo' ],
+    ],
+  });
+
+  // overly long ns prefix
+  test({
+    xml: (
+      `<${ 'p'.repeat(65) }:foo xmlns:${ 'p'.repeat(65) }="http://foo" xmlns:a="http://foo" a:bar="BAR">` +
+        '<a:child />' +
+      `</${ 'p'.repeat(65) }:foo>`
+    ),
+    ns: true,
+    expect: [
+      [ 'openTag', 'ns0:foo', { ['xmlns:' + 'p'.repeat(65)]: 'http://foo', 'ns0:bar': 'BAR' } ],
+      [ 'openTag', 'ns0:child' ],
+      [ 'closeTag', 'ns0:child' ],
+      [ 'closeTag', 'ns0:foo' ],
+    ],
+  });
+
+  // overly long ns prefix, generated prefix declared by document
+  test({
+    xml: (
+      `<root xmlns:${ 'p'.repeat(65) }="http://foo" xmlns:ns0="http://bar" ${ 'p'.repeat(65) }:id="FOO" ns0:id="BAR">` +
+        '<ns0:child />' +
+      '</root>'
+    ),
+    ns: true,
+    expect: [
+      [ 'openTag', 'root', {
+        ['xmlns:' + 'p'.repeat(65)]: 'http://foo',
+        'xmlns:ns0': 'http://bar',
+        'ns0:id': 'FOO',
+        'ns1:id': 'BAR'
+      } ],
+      [ 'openTag', 'ns1:child' ],
+      [ 'closeTag', 'ns1:child' ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
+  // overly long ns prefix, re-declared by sibling
+  test({
+    xml: (
+      '<root>' +
+        `<a xmlns:${ 'p'.repeat(65) }="http://foo" />` +
+        '<b xmlns:ns0="http://bar">' +
+          `<c xmlns:${ 'p'.repeat(65) }="http://foo" ${ 'p'.repeat(65) }:id="FOO" ns0:id="BAR" />` +
+        '</b>' +
+      '</root>'
+    ),
+    ns: true,
+    expect: [
+      [ 'openTag', 'root' ],
+      [ 'openTag', 'a' ],
+      [ 'closeTag', 'a' ],
+      [ 'openTag', 'b' ],
+      [ 'openTag', 'c', {
+        ['xmlns:' + 'p'.repeat(65)]: 'http://foo',
+        'ns0:id': 'FOO',
+        'ns1:id': 'BAR'
+      } ],
+      [ 'closeTag', 'c' ],
+      [ 'closeTag', 'b' ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
+  // overly long ns prefix, registered via #ns
+  test({
+    xml: '<a:foo xmlns:a="http://foo" />',
+    parser: new Parser().ns({ 'http://foo': 'p'.repeat(65) }),
+    expect: [
+      [ 'openTag', 'p'.repeat(65) + ':foo' ],
+      [ 'closeTag', 'p'.repeat(65) + ':foo' ],
+    ],
+  });
+
   // NOT normalize xsi:type
   test({
     xml: (
