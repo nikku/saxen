@@ -727,6 +727,89 @@ describe('stream', function() {
   });
 
 
+  describe('#stop', function() {
+
+    function createParser() {
+      var parser = new Parser();
+      var events = [];
+
+      parser.on('openTag', function(name) {
+        events.push(name);
+
+        if (name === 'stop') {
+          parser.stop();
+        }
+      });
+      parser.on('error', function(err) {
+        events.push(err.message);
+      });
+
+      return { parser, events };
+    }
+
+
+    it('should ignore remaining input', function() {
+
+      // given
+      var { parser, events } = createParser();
+
+      // when
+      parser.write('<root><stop /><a />').write('<b />').write('</root>');
+
+      // then
+      assert.deepEqual(events, [ 'root', 'stop' ]);
+    });
+
+
+    it('should ignore input when stopped between writes', function() {
+
+      // given
+      var { parser, events } = createParser();
+
+      parser.write('<root>');
+
+      // when
+      parser.stop();
+      parser.write('<a /></root>');
+
+      // then
+      assert.deepEqual(events, [ 'root' ]);
+    });
+
+
+    it('should not report an error on #end', function() {
+
+      // given
+      var { parser, events } = createParser();
+
+      parser.write('<root><stop>');
+
+      // when
+      var error = parser.end();
+
+      // then
+      assert.equal(error, null);
+      assert.deepEqual(events, [ 'root', 'stop' ]);
+    });
+
+
+    it('should parse next stream after #end', function() {
+
+      // given
+      var { parser, events } = createParser();
+
+      parser.write('<root><stop>').end();
+
+      // when
+      parser.write('<other />').end();
+
+      // then
+      assert.deepEqual(events, [ 'root', 'stop', 'other' ]);
+    });
+
+  });
+
+
   describe('namespaces + attributes', function() {
 
     var ns = {

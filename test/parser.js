@@ -29,4 +29,31 @@ describe('parser', function() {
 
   });
 
+
+  describe('#stop', function() {
+
+    it('should ignore remaining input', function() {
+
+      // given
+      var parser = new Parser();
+      var events = [];
+
+      parser.on('openTag', function(name) {
+        events.push(name);
+
+        if (name === 'stop') {
+          parser.stop();
+        }
+      });
+
+      // when
+      var error = parser.parse('<root><stop /><a /></root>');
+
+      // then
+      assert.equal(error, null);
+      assert.deepEqual(events, [ 'root', 'stop' ]);
+    });
+
+  });
+
 });
