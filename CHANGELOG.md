@@ -27,7 +27,7 @@ ___Note:__ Yet to be released changes appear here._
 
 ## 12.0.1
 
-* `FIX`: do not end tag on `>` inside an attribute value split across streamed chunks ([GHSA-9phx-3fcw-32vf](https://github.com/nikku/saxen/security/advisories/GHSA-9phx-3fcw-32vf))
+* `FIX`: do not end tag on `>` inside an attribute value split across streamed chunks ([`GHSA-9phx-3fcw-32vf`](https://github.com/nikku/saxen/security/advisories/GHSA-9phx-3fcw-32vf))
 
 ## 12.0.0
 
@@ -37,7 +37,7 @@ ___Note:__ Yet to be released changes appear here._
 ## 11.2.0
 
 * `FEAT`: handle illegal `xmlns:xml` namespace re-definition ([#32](https://github.com/nikku/saxen/pull/32), [#5](https://github.com/nikku/saxen/issues/5))
-* `FIX`: parse nested namespace declarations linearly ([#33](https://github.com/nikku/saxen/pull/33), [GHSA-6w8c-5m3c-g2m8](https://github.com/nikku/saxen/security/advisories/GHSA-6w8c-5m3c-g2m8))
+* `FIX`: parse nested namespace declarations linearly ([#33](https://github.com/nikku/saxen/pull/33), [`GHSA-6w8c-5m3c-g2m8`](https://github.com/nikku/saxen/security/advisories/GHSA-6w8c-5m3c-g2m8))
 
 ## 11.1.1
 
