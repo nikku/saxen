@@ -6,6 +6,8 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FIX`: accept whitespace around `=` in attributes ([#51](https://github.com/nikku/saxen/pull/51))
+
 ## 12.1.1
 
 * `FIX`: do not end comments and processing instructions within their opening delimiter ([#48](https://github.com/nikku/saxen/pull/48/changes), [`GHSA-jc65-9835-xxfv`](https://github.com/nikku/saxen/security/advisories/GHSA-jc65-9835-xxfv))

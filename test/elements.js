@@ -750,6 +750,57 @@ describe('elements', function() {
     ],
   });
 
+  // attributes / whitespace around "="
+  test({
+    xml: '<root a = "A" b= \'B\' c\n=\t"C" d="D"/>',
+    expect: [
+      [ 'openTag', 'root', { a: 'A', b: 'B', c: 'C', d: 'D' }, true ],
+      [ 'closeTag', 'root', true ],
+    ],
+  });
+
+  test({
+    xml: '<root xmlns = "http://www.w3.org/2005/Atom" xmlns:m\n= "http://search.yahoo.com/mrss/" m:a ="A"/>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'atom:root', {
+        xmlns: 'http://www.w3.org/2005/Atom',
+        'xmlns:m': 'http://search.yahoo.com/mrss/',
+        'media:a': 'A'
+      }, true ],
+      [ 'closeTag', 'atom:root', true ],
+    ],
+  });
+
+  // attributes / warnings / whitespace around "=", missing quoting
+  test({
+    xml: '<root a = value b = "B"/>',
+    expect: [
+      [ 'warn', 'missing attribute value quotes' ],
+      [ 'openTag', 'root', { b: 'B' }, true ],
+      [ 'closeTag', 'root', true ],
+    ],
+  });
+
+  test({
+    xml: '<root a = b="B" c="C"/>',
+    expect: [
+      [ 'warn', 'missing attribute value quotes' ],
+      [ 'openTag', 'root', { c: 'C' }, true ],
+      [ 'closeTag', 'root', true ],
+    ],
+  });
+
+  // attributes / warnings / whitespace around "=", missing value
+  test({
+    xml: '<root a = />',
+    expect: [
+      [ 'warn', 'missing attribute value quotes' ],
+      [ 'openTag', 'root', {}, true ],
+      [ 'closeTag', 'root', true ],
+    ],
+  });
+
   // attributes / warnings / attribute without value
   test({
     xml: '<root attr1 a="B"/>',
