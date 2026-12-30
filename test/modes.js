@@ -133,6 +133,29 @@ describe('modes', function() {
       });
     });
 
+
+    it('exposing removed default namespace', function() {
+
+      // given
+      var parser = new Parser({ proxy: true }).ns();
+
+      var ns;
+
+      parser.on('openTag', function(el) {
+        if (el.originalName === 'a') {
+          ns = el.ns;
+        }
+      });
+
+      // when
+      parser.parse('<root xmlns="http://foo"><a xmlns="" /></root>');
+
+      // then
+      assert.equal(ns['xmlns'], '');
+      assert.equal(ns['xmlns$uri'], '');
+      assert.ok(!('$uri' in ns));
+    });
+
   });
 
 
