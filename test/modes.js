@@ -210,6 +210,65 @@ describe('modes', function() {
       assert.ok(!('$uri' in ns));
     });
 
+
+    describe('exposing namespace of re-used prefix', function() {
+
+      it('if declared before', function() {
+
+        // when
+        var ns = collectNs(
+          '<root>' +
+            '<p:a xmlns:p="urn:1" />' +
+            '<p:b xmlns:p="urn:2">' +
+              '<q:c xmlns:q="urn:1" />' +
+            '</p:b>' +
+          '</root>'
+        );
+
+        // then
+        assert.equal(ns['p:a']['p$uri'], 'urn:1');
+        assert.equal(ns['ns0:b']['ns0$uri'], 'urn:2');
+        assert.equal(ns['p:c']['p$uri'], 'urn:1');
+      });
+
+
+      it('if declared by parent', function() {
+
+        // when
+        var ns = collectNs('<p:a xmlns:p="urn:1"><p:b xmlns:p="urn:2" /></p:a>');
+
+        // then
+        assert.equal(ns['ns0:b']['ns0$uri'], 'urn:2');
+        assert.equal(ns['ns0:b']['p$uri'], 'urn:1');
+      });
+
+
+      it('if registered via #ns', function() {
+
+        // when
+        var ns = collectNs('<foo:a xmlns:foo="urn:1" />', { 'urn:foo': 'foo' });
+
+        // then
+        assert.equal(ns['ns0:a']['ns0$uri'], 'urn:1');
+        assert.equal(ns['ns0:a']['foo$uri'], 'urn:foo');
+      });
+
+
+      function collectNs(xml, nsMap) {
+        var parser = new Parser({ proxy: true }).ns(nsMap);
+        var ns = {};
+
+        parser.on('openTag', function(el) {
+          ns[el.name] = el.ns;
+        });
+
+        parser.parse(xml);
+
+        return ns;
+      }
+
+    });
+
   });
 
 
