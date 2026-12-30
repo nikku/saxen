@@ -1250,6 +1250,105 @@ describe('elements', function() {
     ],
   });
 
+  // default namespace removal
+  test({
+    parser: new Parser().ns({ 'http://foo': 'foo' }),
+    xml: (
+      '<root xmlns="http://foo">' +
+        '<a xmlns="" id="A"><b/></a>' +
+        '<c/>' +
+      '</root>'
+    ),
+    expect: [
+      [ 'openTag', 'foo:root', { xmlns: 'http://foo' }, false ],
+      [ 'openTag', 'a', { xmlns: '', id: 'A' }, false ],
+      [ 'openTag', 'b', {}, true ],
+      [ 'closeTag', 'b', true ],
+      [ 'closeTag', 'a', false ],
+      [ 'openTag', 'foo:c', {}, true ],
+      [ 'closeTag', 'foo:c', true ],
+      [ 'closeTag', 'foo:root', false ],
+    ],
+  });
+
+  // default namespace removal / self-closing element
+  test({
+    parser: new Parser().ns({ 'http://foo': 'foo' }),
+    xml: '<root xmlns="http://foo"><a xmlns=""/><b/></root>',
+    expect: [
+      [ 'openTag', 'foo:root', { xmlns: 'http://foo' }, false ],
+      [ 'openTag', 'a', { xmlns: '' }, true ],
+      [ 'closeTag', 'a', true ],
+      [ 'openTag', 'foo:b', {}, true ],
+      [ 'closeTag', 'foo:b', true ],
+      [ 'closeTag', 'foo:root', false ],
+    ],
+  });
+
+  // default namespace removal / prefixed names
+  test({
+    parser: new Parser().ns({ 'http://foo': 'foo' }),
+    xml: (
+      '<root xmlns="http://foo" xmlns:f="http://foo">' +
+        '<a xmlns="" f:id="A" id="B"><f:b/></a>' +
+      '</root>'
+    ),
+    expect: [
+      [ 'openTag', 'foo:root', { xmlns: 'http://foo', 'xmlns:f': 'http://foo' }, false ],
+      [ 'openTag', 'a', { xmlns: '', 'foo:id': 'A', id: 'B' }, false ],
+      [ 'openTag', 'foo:b', {}, true ],
+      [ 'closeTag', 'foo:b', true ],
+      [ 'closeTag', 'a', false ],
+      [ 'closeTag', 'foo:root', false ],
+    ],
+  });
+
+  // default namespace removal / nested re-declaration
+  test({
+    parser: new Parser().ns({ 'http://foo': 'foo' }),
+    xml: (
+      '<root xmlns="http://foo">' +
+        '<a xmlns=""><b xmlns="http://foo"/><c/></a>' +
+      '</root>'
+    ),
+    expect: [
+      [ 'openTag', 'foo:root', { xmlns: 'http://foo' }, false ],
+      [ 'openTag', 'a', { xmlns: '' }, false ],
+      [ 'openTag', 'foo:b', { xmlns: 'http://foo' }, true ],
+      [ 'closeTag', 'foo:b', true ],
+      [ 'openTag', 'c', {}, true ],
+      [ 'closeTag', 'c', true ],
+      [ 'closeTag', 'a', false ],
+      [ 'closeTag', 'foo:root', false ],
+    ],
+  });
+
+  // default namespace removal / no default namespace
+  test({
+    xml: '<root xmlns=""><a xmlns="http://foo"/><b/></root>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'root', { xmlns: '' }, false ],
+      [ 'openTag', 'ns0:a', { xmlns: 'http://foo' }, true ],
+      [ 'closeTag', 'ns0:a', true ],
+      [ 'openTag', 'b', {}, true ],
+      [ 'closeTag', 'b', true ],
+      [ 'closeTag', 'root', false ],
+    ],
+  });
+
+  // default namespace removal / prefix with empty namespace
+  test({
+    xml: '<root xmlns:p=""><a xmlns=""/></root>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'root', { 'xmlns:p': '' }, false ],
+      [ 'openTag', 'a', { xmlns: '' }, true ],
+      [ 'closeTag', 'a', true ],
+      [ 'closeTag', 'root', false ],
+    ],
+  });
+
   // test namespace attribute exposure
   test({
     xml: (

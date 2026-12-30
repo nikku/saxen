@@ -7,6 +7,7 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 ___Note:__ Yet to be released changes appear here._
 
 * `FIX`: accept whitespace around `=` in attributes ([#51](https://github.com/nikku/saxen/pull/51))
+* `FIX`: handle removal of default namespace via `xmlns=""` ([#53](https://github.com/nikku/saxen/pull/53))
 
 ## 12.1.1
 
