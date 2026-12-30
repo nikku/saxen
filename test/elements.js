@@ -1569,6 +1569,64 @@ describe('elements', function() {
     ],
   });
 
+  // anonymous ns prefix collision / prefix declared by parent
+  test({
+    xml: '<ns0:a xmlns:ns0="urn:1"><b xmlns="urn:2" /></ns0:a>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'ns0:a' ],
+      [ 'openTag', 'ns1:b' ],
+      [ 'closeTag', 'ns1:b' ],
+      [ 'closeTag', 'ns0:a' ],
+    ],
+  });
+
+  // namespace collision / prefix re-used for other namespace
+  test({
+    xml: (
+      '<root>' +
+        '<p:a xmlns:p="urn:1" />' +
+        '<p:b xmlns:p="urn:2" p:id="B">' +
+          '<q:c xmlns:q="urn:1" />' +
+        '</p:b>' +
+      '</root>'
+    ),
+    ns: true,
+    expect: [
+      [ 'openTag', 'root' ],
+      [ 'openTag', 'p:a' ],
+      [ 'closeTag', 'p:a' ],
+      [ 'openTag', 'ns0:b', { 'xmlns:p': 'urn:2', 'ns0:id': 'B' } ],
+      [ 'openTag', 'p:c' ],
+      [ 'closeTag', 'p:c' ],
+      [ 'closeTag', 'ns0:b' ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
+  // namespace collision / generated prefix declared by document
+  test({
+    xml: (
+      '<root>' +
+        '<a xmlns="urn:1" />' +
+        '<b xmlns:ns0="urn:2">' +
+          '<c xmlns:p="urn:1" p:id="C1" ns0:id="C2" />' +
+        '</b>' +
+      '</root>'
+    ),
+    ns: true,
+    expect: [
+      [ 'openTag', 'root' ],
+      [ 'openTag', 'ns0:a' ],
+      [ 'closeTag', 'ns0:a' ],
+      [ 'openTag', 'b' ],
+      [ 'openTag', 'c', { 'xmlns:p': 'urn:1', 'ns0:id': 'C1', 'ns1:id': 'C2' } ],
+      [ 'closeTag', 'c' ],
+      [ 'closeTag', 'b' ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
   // NOT normalize xsi:type
   test({
     xml: (
