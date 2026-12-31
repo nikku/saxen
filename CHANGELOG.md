@@ -6,6 +6,8 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 
 ___Note:__ Yet to be released changes appear here._
 
+## 13.0.0
+
 * `FIX`: access `el.ns` in proxy mode in constant time ([#62](https://github.com/nikku/saxen/pull/62), [`GHSA-f77r-vwxx-g7rx`](https://github.com/nikku/saxen/security/advisories/GHSA-f77r-vwxx-g7rx))
 * `FIX`: scale namespace declarations on many sibling elements linearly ([#62](https://github.com/nikku/saxen/pull/62), [`GHSA-f77r-vwxx-g7rx`](https://github.com/nikku/saxen/security/advisories/GHSA-f77r-vwxx-g7rx))
 
