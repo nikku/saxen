@@ -4,20 +4,15 @@
   "scripts": {
     "all": "run-s lint test-coverage test-fuzz test-perf",
     "lint": "eslint .",
-    "pretest": "run-s bundle",
-    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
-    "prebundle": "run-s clean",
-    "bundle": "rollup -c --bundleConfigAsCjs",
     "test": "mocha test/*.js",
     "test-coverage": "c8 --reporter=lcov --reporter=html npm test",
     "test-fuzz": "mocha test/fuzz/index.js",
-    "test-perf": "node test/perf/index.cjs",
-    "prepare": "run-s bundle"
+    "test-perf": "node test/perf/index.cjs"
   },
-  "main": "./dist/index.js",
+  "main": "./lib/index.js",
   "type": "module",
   "exports": {
-    ".": "./dist/index.js",
+    ".": "./lib/index.js",
     "./package.json": "./package.json"
   },
   "keywords": [
@@ -56,11 +51,10 @@
     "eslint-plugin-bpmn-io": "^2.5.0",
     "mocha": "^12.0.3",
     "npm-run-all2": "^9.1.0",
-    "rollup": "^4.71.1",
     "table": "^6.10.4"
   },
   "files": [
-    "dist"
+    "lib"
   ],
   "allowScripts": {
     "unrs-resolver@1.12.2": true
