@@ -5,6 +5,8 @@
     "all": "run-s lint test-coverage test-fuzz test-perf",
     "lint": "eslint .",
     "pretest": "run-s bundle",
+    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
+    "prebundle": "run-s clean",
     "bundle": "rollup -c --bundleConfigAsCjs",
     "test": "mocha test/*.js",
     "test-coverage": "c8 --reporter=lcov --reporter=html npm test",
