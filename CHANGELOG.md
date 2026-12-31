@@ -7,6 +7,7 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 ___Note:__ Yet to be released changes appear here._
 
 * `FIX`: expose `originalName` in proxy mode without namespace handling ([#70](https://github.com/nikku/saxen/pull/70))
+* `CHORE`: ship library sources, drop pre-built `dist` ([#67](https://github.com/nikku/saxen/pull/67))
 
 ## 13.0.1
 

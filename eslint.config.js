@@ -9,7 +9,6 @@ const files = {
     'test/**/*.js'
   ],
   ignored: [
-    'dist',
     'coverage',
     '.nyc_output'
   ]
