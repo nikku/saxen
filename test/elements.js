@@ -1016,8 +1016,36 @@ describe('elements', function() {
     xml: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:a="http://www.w3.org/2005/Atom" id="aa" a:title="bb"/>',
     ns: true,
     expect: [
-      [ 'openTag', 'atom:feed', { id: 'aa', 'title': 'bb' } ],
+      [ 'openTag', 'atom:feed', { id: 'aa', 'atom:title': 'bb' } ],
       [ 'closeTag', 'atom:feed' ],
+    ],
+  });
+
+  test({
+    xml: '<root xmlns="http://my" xmlns:p="http://my" id="A" p:id="B" />',
+    ns: true,
+    expect: [
+      [ 'openTag', 'ns0:root', { xmlns: 'http://my', 'xmlns:p': 'http://my', id: 'A', 'ns0:id': 'B' } ],
+      [ 'closeTag', 'ns0:root' ],
+    ],
+  });
+
+  test({
+    xml: '<root xmlns="http://my" xmlns:p="http://my" p:xmlns="C" />',
+    ns: true,
+    expect: [
+      [ 'openTag', 'ns0:root', { xmlns: 'http://my', 'xmlns:p': 'http://my', 'ns0:xmlns': 'C' } ],
+      [ 'closeTag', 'ns0:root' ],
+    ],
+  });
+
+  test({
+    xml: '<root xmlns:a="http://my" xmlns:b="http://my" a:id="A" b:id="B" />',
+    ns: true,
+    expect: [
+      [ 'warn', 'attribute <a:id> already defined' ],
+      [ 'openTag', 'root', { 'xmlns:a': 'http://my', 'xmlns:b': 'http://my', 'a:id': 'A' } ],
+      [ 'closeTag', 'root' ],
     ],
   });
 
