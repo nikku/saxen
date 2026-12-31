@@ -22,6 +22,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<div />',
     expect: [
@@ -29,6 +30,7 @@ describe('elements', function() {
       [ 'closeTag', 'div', true ],
     ],
   });
+
 
   test({
     xml: '<div></div>',
@@ -38,6 +40,7 @@ describe('elements', function() {
     ]
   });
 
+
   test({
     xml: '<DIV/>',
     expect: [
@@ -45,6 +48,7 @@ describe('elements', function() {
       [ 'closeTag', 'DIV', true ],
     ],
   });
+
 
   test({
     xml: '<dateTime.iso8601 />',
@@ -54,6 +58,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<DIV />',
     expect: [
@@ -61,6 +66,7 @@ describe('elements', function() {
       [ 'closeTag', 'DIV', true ],
     ],
   });
+
 
   test({
     xml: '<DIV></DIV>',
@@ -70,6 +76,7 @@ describe('elements', function() {
     ]
   });
 
+
   test({
     xml: '<DIVa="B"></DIV>',
     expect: [
@@ -77,6 +84,7 @@ describe('elements', function() {
       [ 'closeTag', 'DIV' ],
     ],
   });
+
 
   test({
     xml: '<div></div >',
@@ -86,12 +94,14 @@ describe('elements', function() {
     ]
   });
 
+
   test({
     xml: '\n\x01asdasd',
     expect: [
       [ 'error', 'missing start tag' ]
     ]
   });
+
 
   test({
     xml: '<!XXXXX zzzz="eeee">',
@@ -104,6 +114,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<!-- HELLO -->',
     expect: [
@@ -114,6 +125,7 @@ describe('elements', function() {
       } ],
     ],
   });
+
 
   test({
     xml: '<!-- HELLO',
@@ -126,6 +138,7 @@ describe('elements', function() {
     ],
   });
 
+
   // closing delimiter overlapping the opening one
   test({
     xml: '<a><!--><b/>--><!---><b/>--></a>',
@@ -136,6 +149,7 @@ describe('elements', function() {
       [ 'closeTag', 'a' ],
     ],
   });
+
 
   test({
     xml: '<a><!----><b/></a>',
@@ -148,6 +162,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<!-->',
     expect: [
@@ -155,12 +170,14 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<!--->',
     expect: [
       [ 'error', 'unclosed comment' ],
     ],
   });
+
 
   test({
     xml: '<a><?><b/>?></a>',
@@ -171,6 +188,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<?>',
     expect: [
@@ -178,12 +196,14 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '</a>',
     expect: [
       [ 'error', 'missing open tag' ],
     ],
   });
+
 
   test({
     xml: '<!- HELLO',
@@ -196,6 +216,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<? QUESTION ?>',
     expect: [
@@ -206,6 +227,7 @@ describe('elements', function() {
       } ],
     ],
   });
+
 
   test({
     xml: '<? QUESTION',
@@ -218,6 +240,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<a><b/></a>',
     expect: [
@@ -228,6 +251,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<open',
     expect: [
@@ -235,12 +259,14 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<open /',
     expect: [
       [ 'error', 'unclosed tag' ],
     ],
   });
+
 
   test({
     xml: '<=div></=div>',
@@ -253,12 +279,14 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<div=></div=>',
     expect: [
       [ 'error', 'invalid nodeName' ],
     ],
   });
+
 
   // non-ASCII nodeName / first char
   test({
@@ -269,6 +297,7 @@ describe('elements', function() {
     ],
   });
 
+
   // non-ASCII nodeName / attributes
   test({
     xml: '<名前 属性="値"></名前>',
@@ -277,6 +306,7 @@ describe('elements', function() {
       [ 'closeTag', '名前', false ],
     ],
   });
+
 
   // non-ASCII nodeName / combining char and middle dot
   test({
@@ -287,6 +317,7 @@ describe('elements', function() {
     ],
   });
 
+
   // non-ASCII nodeName / outside the BMP
   test({
     xml: '<𐌰𐌱/>',
@@ -296,6 +327,7 @@ describe('elements', function() {
     ],
   });
 
+
   // non-ASCII nodeName / illegal first char
   test({
     xml: '<☂/>',
@@ -304,6 +336,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<·a/>',
     expect: [
@@ -311,12 +344,14 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<\u0301a/>',
     expect: [
       [ 'error', 'illegal first char nodeName' ],
     ],
   });
+
 
   // non-ASCII nodeName / illegal char
   test({
@@ -326,12 +361,14 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<a×b/>',
     expect: [
       [ 'error', 'invalid nodeName' ],
     ],
   });
+
 
   // non-ASCII nodeName / namespace prefix and local name
   test({
@@ -345,6 +382,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<a><b></c></b></a>',
     expect: [
@@ -353,6 +391,7 @@ describe('elements', function() {
       [ 'error', 'closing tag mismatch', { data: '</c>', line: 0, column: 6 } ],
     ],
   });
+
 
   test({
     xml: '<_a><:b></:b></_a>',
@@ -363,6 +402,7 @@ describe('elements', function() {
       [ 'closeTag', '_a', false ],
     ],
   });
+
 
   test({
     xml: '<root a:::="A" :b="B" ::c="C"/>',
@@ -376,6 +416,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<a><!--comment text--></a>',
     expect: [
@@ -384,6 +425,7 @@ describe('elements', function() {
       [ 'closeTag', 'a', false ],
     ],
   });
+
 
   test({
     xml: '<root><foo>',
@@ -394,6 +436,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<root/><f',
     expect: [
@@ -403,6 +446,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<root></rof',
     expect: [
@@ -411,6 +455,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<root></rof</root>',
     expect: [
@@ -418,6 +463,7 @@ describe('elements', function() {
       [ 'error', 'closing tag mismatch', { data: '</rof</root>', line: 0, column: 6 } ]
     ],
   });
+
 
   test({
     xml: '<root>text</root>',
@@ -432,6 +478,7 @@ describe('elements', function() {
     ],
   });
 
+
   // text / before first tag
   test({
     xml: 'a<root />',
@@ -442,6 +489,7 @@ describe('elements', function() {
     ],
   });
 
+
   // text / after last tag
   test({
     xml: '<root />a',
@@ -451,6 +499,7 @@ describe('elements', function() {
       [ 'warn', 'non-whitespace outside of root node', { data: 'a', line: 0, column: 8 } ],
     ],
   });
+
 
   // text / around child element
   test({
@@ -465,6 +514,7 @@ describe('elements', function() {
     ],
   });
 
+
   // processing instruction + whitespace outside of root node
   test({
     xml: '<?xml version="1.0" encoding="UTF-8"?>\n\t <root/>',
@@ -474,6 +524,7 @@ describe('elements', function() {
       [ 'closeTag', 'root' ]
     ],
   });
+
 
   // processing instruction + non-whitespace outside of root node
   test({
@@ -486,6 +537,7 @@ describe('elements', function() {
     ],
   });
 
+
   // multiple-root elements
   test({
     xml: '<root /><otherRoot />\n',
@@ -496,6 +548,7 @@ describe('elements', function() {
       [ 'closeTag', 'otherRoot' ]
     ],
   });
+
 
   // multiple-root elements / xmlns
   test({
@@ -511,6 +564,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / ""
   test({
     xml: '<root LENGTH="abc=ABC"></root>',
@@ -519,6 +573,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', false ],
     ],
   });
+
 
   // attributes / no xmlns assignment
   test({
@@ -530,6 +585,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / xmlns:xml value
   test({
     xml: '<root xmlns:xml="http://foo" a="B"></root>',
@@ -540,6 +596,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / ''
   test({
     xml: '<root length=\'abc=abc\'></root>',
@@ -548,6 +605,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', false ],
     ],
   });
+
 
   // attributes / = inside attribute
   test({
@@ -558,6 +616,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / space between attributes
   test({
     xml: '<root attr1="first"\t attr2="second"/>',
@@ -566,6 +625,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   // attributes / warnings / no space between attributes
   test({
@@ -578,6 +638,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / warnings / illegal first char
   test({
     xml: '<root =attr1="first" a="B" />',
@@ -588,6 +649,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<root .attr1="first" a="B" />',
     expect: [
@@ -596,6 +658,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   // attributes / warnings / open - close missmatch
   test({
@@ -607,6 +670,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / warnings / missing closing quotes
   test({
     xml: '<root a="B" attr1="first />',
@@ -617,6 +681,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / warnings / open - close missmatch
   test({
     xml: '<root attr1=\'first" a="B" />',
@@ -626,6 +691,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   // attributes / warnings / illegal first char attribute name
   test({
@@ -638,6 +704,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / unicode attr value
   test({
     xml: '<root rain="☂"/>',
@@ -646,6 +713,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   // attributes / warnings / illegal first char attribute name
   test({
@@ -657,6 +725,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / warnings / illegal attribute name char
   test({
     xml: '<root attr1☂="first" attr2="second"/>',
@@ -666,6 +735,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   // non-ASCII names (https://www.w3.org/TR/xml/#NT-NameStartChar)
 
@@ -678,6 +748,7 @@ describe('elements', function() {
     ],
   });
 
+
   // non-ASCII names / element name / later char
   test({
     xml: '<prénom>Anne</prénom>',
@@ -688,6 +759,7 @@ describe('elements', function() {
     ],
   });
 
+
   // non-ASCII names / attribute name
   test({
     xml: '<person prénom="Anne" id="1"/>',
@@ -697,6 +769,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / non-ASCII attribute name
   test({
     xml: '<root été="1" façade="2" 𐌰="3" b="4"/>',
@@ -705,6 +778,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   // attributes / warnings / non-ASCII illegal first char attribute name
   test({
@@ -716,6 +790,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / warnings / non-ASCII illegal attribute name char
   test({
     xml: '<root a×b="first" attr2="second"/>',
@@ -726,6 +801,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<root xmlns:color_1-.0="http://color" />',
     expect: [
@@ -733,6 +809,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   test({
     xml: '<root a:b:c="B" xmlns:b:c="http://color" />',
@@ -742,6 +819,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<root color_1-.0="green" />',
     expect: [
@@ -749,6 +827,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   // attributes / whitespace around "="
   test({
@@ -758,6 +837,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   test({
     xml: '<root xmlns = "http://www.w3.org/2005/Atom" xmlns:m\n= "http://search.yahoo.com/mrss/" m:a ="A"/>',
@@ -772,6 +852,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / warnings / whitespace around "=", missing quoting
   test({
     xml: '<root a = value b = "B"/>',
@@ -782,6 +863,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<root a = b="B" c="C"/>',
     expect: [
@@ -790,6 +872,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   // attributes / warnings / whitespace around "=", missing value
   test({
@@ -801,6 +884,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / warnings / attribute without value
   test({
     xml: '<root attr1 a="B"/>',
@@ -811,6 +895,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<root attr1\na="B"/>',
     expect: [
@@ -819,6 +904,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   // attributes / warnings / missing quoting
   test({
@@ -830,6 +916,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / warnings / missing quoting
   test({
     xml: '<root attr1=value\na="B" />',
@@ -839,6 +926,7 @@ describe('elements', function() {
       [ 'closeTag', 'root', true ],
     ],
   });
+
 
   test({
     xml: '<root length=\'12345\'><item/></root>',
@@ -850,6 +938,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<r><![CDATA[ this is ]]><![CDATA[ this is [] ]]></r>',
     expect: [
@@ -860,6 +949,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<r><![CDATA[[[[[[[[[]]]]]]]]]]></r>',
     expect: [
@@ -869,6 +959,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<r><![CDATA[</r>',
     expect: [
@@ -876,6 +967,7 @@ describe('elements', function() {
       [ 'error', 'unclosed cdata' ],
     ],
   });
+
 
   test({
     xml: '<r>&lt;![CDATA[ this is ]]&gt;</r>',
@@ -886,6 +978,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<r a="&#x1F600;">&#128512;&amp;#0;</r>',
     expect: [
@@ -895,6 +988,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<r xmlns="http://www.w3.org/2005/&#65;tom"/>',
     ns: true,
@@ -903,6 +997,7 @@ describe('elements', function() {
       [ 'closeTag', 'atom:r' ],
     ],
   });
+
 
   test({
     xml: '<r><![CDATA[&#0;]]><!-- &#0; --></r>',
@@ -929,6 +1024,7 @@ describe('elements', function() {
         ],
       });
 
+
       test({
         xml: '<r a="' + ref + '"/>',
         ns: ns,
@@ -936,6 +1032,7 @@ describe('elements', function() {
           [ 'error', 'invalid character reference' ],
         ],
       });
+
 
       test({
         xml: '<r xmlns="' + ref + '"/>',
@@ -961,6 +1058,7 @@ describe('elements', function() {
     ]
   });
 
+
   // namespaces
   test({
     xml: '<xmlns/>',
@@ -970,6 +1068,7 @@ describe('elements', function() {
       [ 'closeTag', 'xmlns' ],
     ]
   });
+
 
   // no root namespace (broken rss?)
   test({
@@ -985,6 +1084,7 @@ describe('elements', function() {
     ]
   });
 
+
   test({
     xml: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" id="aa" media:title="bb"/>',
     ns: true,
@@ -993,6 +1093,7 @@ describe('elements', function() {
       [ 'closeTag', 'atom:feed' ],
     ],
   });
+
 
   test({
     xml: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" id="aa" media:title="bb"></feed>',
@@ -1003,6 +1104,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:m="http://search.yahoo.com/mrss/" id="aa" m:title="bb"/>',
     ns: true,
@@ -1012,6 +1114,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:a="http://www.w3.org/2005/Atom" id="aa" a:title="bb"/>',
     ns: true,
@@ -1020,6 +1123,7 @@ describe('elements', function() {
       [ 'closeTag', 'atom:feed' ],
     ],
   });
+
 
   test({
     xml: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><media:title>text</media:title></feed>',
@@ -1033,6 +1137,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:m="http://search.yahoo.com/mrss/"><m:title>text</m:title></feed>',
     ns: true,
@@ -1044,6 +1149,7 @@ describe('elements', function() {
       [ 'closeTag', 'atom:feed' ],
     ],
   });
+
 
   test({
     xml: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:a="http://www.w3.org/2005/Atom"><a:title>text</a:title></feed>',
@@ -1057,6 +1163,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:="http://search.yahoo.com/mrss/" id="aa" :title="bb"><:text/></feed>',
     ns: true,
@@ -1067,6 +1174,7 @@ describe('elements', function() {
       [ 'closeTag', 'atom:feed' ],
     ],
   });
+
 
   // un-registered namespace handling
   test({
@@ -1079,6 +1187,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:root' ],
     ],
   });
+
 
   // context with whitespace
   test({
@@ -1107,6 +1216,7 @@ describe('elements', function() {
     ],
   });
 
+
   // context at end of file
   test({
     xml: '<root>\n  <a />\n  b',
@@ -1119,6 +1229,7 @@ describe('elements', function() {
     ],
   });
 
+
   // context after last tag
   test({
     xml: '<root>\n</root>a',
@@ -1129,6 +1240,7 @@ describe('elements', function() {
       [ 'warn', 'non-whitespace outside of root node', { line: 1, column: 7, data: 'a' } ],
     ],
   });
+
 
   // context without whitespace
   test({
@@ -1154,6 +1266,7 @@ describe('elements', function() {
     ],
   });
 
+
   // context with anonymous namespace
   test({
     xml: (
@@ -1174,6 +1287,7 @@ describe('elements', function() {
     ],
   });
 
+
   // nested namespace handling
   test({
     xml: (
@@ -1189,6 +1303,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:foo', false ],
     ],
   });
+
 
   // nested <unprefixed /> namespace handling
   test({
@@ -1213,6 +1328,7 @@ describe('elements', function() {
     ],
   });
 
+
   // nested <unprefixed></unprefixed> with default namespace
   test({
     xml: (
@@ -1232,6 +1348,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:foo' ],
     ],
   });
+
 
   // nested <unprefixed /> with non-default namespace handling
   test({
@@ -1253,6 +1370,7 @@ describe('elements', function() {
     ],
   });
 
+
   // nested namespace re-declaration
   test({
     xml: (
@@ -1272,6 +1390,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:foo' ],
     ],
   });
+
 
   // default namespace removal
   test({
@@ -1294,6 +1413,7 @@ describe('elements', function() {
     ],
   });
 
+
   // default namespace removal / self-closing element
   test({
     parser: new Parser().ns({ 'http://foo': 'foo' }),
@@ -1307,6 +1427,7 @@ describe('elements', function() {
       [ 'closeTag', 'foo:root', false ],
     ],
   });
+
 
   // default namespace removal / prefixed names
   test({
@@ -1325,6 +1446,7 @@ describe('elements', function() {
       [ 'closeTag', 'foo:root', false ],
     ],
   });
+
 
   // default namespace removal / nested re-declaration
   test({
@@ -1346,6 +1468,7 @@ describe('elements', function() {
     ],
   });
 
+
   // default namespace removal / no default namespace
   test({
     xml: '<root xmlns=""><a xmlns="http://foo"/><b/></root>',
@@ -1360,6 +1483,7 @@ describe('elements', function() {
     ],
   });
 
+
   // default namespace removal / prefix with empty namespace
   test({
     xml: '<root xmlns:p=""><a xmlns=""/></root>',
@@ -1372,6 +1496,7 @@ describe('elements', function() {
     ],
   });
 
+
   // test namespace attribute exposure
   test({
     xml: (
@@ -1383,6 +1508,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:foo', false ],
     ],
   });
+
 
   // test namespace attribute rewrite
   test({
@@ -1399,6 +1525,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:foo', false ],
     ],
   });
+
 
   // test missing namespace / element
   test({
@@ -1418,6 +1545,7 @@ describe('elements', function() {
     ],
   });
 
+
   // missing namespace / element with prototype-member prefix
   //
   // prefixes equal to Object.prototype member names must be treated
@@ -1435,6 +1563,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: (
       '<foo xmlns="http://xxx">' +
@@ -1447,6 +1576,7 @@ describe('elements', function() {
       [ 'error', 'missing namespace on <constructor:unknown>' ]
     ],
   });
+
 
   // attributes / missing namespace for prototype-member prefix
   test({
@@ -1461,6 +1591,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: (
       '<foo xmlns="http://xxx" hasOwnProperty:bar="BAR" />'
@@ -1472,6 +1603,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:foo' ]
     ],
   });
+
 
   // implicitly declared <xml> prefix
   test({
@@ -1485,6 +1617,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<xml:foo/>',
     ns: true,
@@ -1493,6 +1626,7 @@ describe('elements', function() {
       [ 'closeTag', 'xml:foo', true ],
     ],
   });
+
 
   // implicitly declared <xml> prefix, mapped via #ns
   test({
@@ -1504,6 +1638,7 @@ describe('elements', function() {
     ],
   });
 
+
   // implicitly declared <xml> prefix, <xml> mapped to other namespace via #ns
   test({
     parser: new Parser().ns({ 'http://www.w3.org/XML/1998/namespace': 'x', 'urn:other': 'xml' }),
@@ -1513,6 +1648,7 @@ describe('elements', function() {
       [ 'closeTag', 'x:foo', true ],
     ],
   });
+
 
   // other prefix bound to <xml> namespace
   test({
@@ -1524,6 +1660,7 @@ describe('elements', function() {
     ],
   });
 
+
   // explicitly declared <xml> prefix
   test({
     xml: '<foo xmlns:xml="http://www.w3.org/XML/1998/namespace" xml:lang="en"/>',
@@ -1533,6 +1670,7 @@ describe('elements', function() {
       [ 'closeTag', 'foo', true ],
     ],
   });
+
 
   // illegal namespace prefix
   test({
@@ -1544,6 +1682,7 @@ describe('elements', function() {
       [ 'error', 'invalid nodeName' ],
     ],
   });
+
 
   // namespace collision
   test({
@@ -1557,6 +1696,7 @@ describe('elements', function() {
     ],
   });
 
+
   // anonymous ns prefix collision
   test({
     xml: (
@@ -1569,6 +1709,7 @@ describe('elements', function() {
     ],
   });
 
+
   // anonymous ns prefix collision / prefix declared by parent
   test({
     xml: '<ns0:a xmlns:ns0="urn:1"><b xmlns="urn:2" /></ns0:a>',
@@ -1580,6 +1721,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:a' ],
     ],
   });
+
 
   // namespace collision / prefix re-used for other namespace
   test({
@@ -1604,6 +1746,7 @@ describe('elements', function() {
     ],
   });
 
+
   // namespace collision / generated prefix declared by document
   test({
     xml: (
@@ -1627,6 +1770,7 @@ describe('elements', function() {
     ],
   });
 
+
   // long ns prefix
   test({
     xml: `<${ 'p'.repeat(64) }:foo xmlns:${ 'p'.repeat(64) }="http://foo" />`,
@@ -1636,6 +1780,7 @@ describe('elements', function() {
       [ 'closeTag', 'p'.repeat(64) + ':foo' ],
     ],
   });
+
 
   // overly long ns prefix
   test({
@@ -1652,6 +1797,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:foo' ],
     ],
   });
+
 
   // overly long ns prefix, generated prefix declared by document
   test({
@@ -1673,6 +1819,7 @@ describe('elements', function() {
       [ 'closeTag', 'root' ],
     ],
   });
+
 
   // overly long ns prefix, re-declared by sibling
   test({
@@ -1701,6 +1848,7 @@ describe('elements', function() {
     ],
   });
 
+
   // overly long ns prefix, registered via #ns
   test({
     xml: '<a:foo xmlns:a="http://foo" />',
@@ -1710,6 +1858,7 @@ describe('elements', function() {
       [ 'closeTag', 'p'.repeat(65) + ':foo' ],
     ],
   });
+
 
   // NOT normalize xsi:type
   test({
@@ -1722,6 +1871,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:foo' ],
     ],
   });
+
 
   // NOT remap xsi:type
   test({
@@ -1735,6 +1885,7 @@ describe('elements', function() {
     ],
   });
 
+
   // NOT normalize xsi:type
   test({
     xml: (
@@ -1746,6 +1897,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:foo' ],
     ],
   });
+
 
   // NOT normalize prefixed xsi:type
   test({
@@ -1759,6 +1911,7 @@ describe('elements', function() {
     ],
   });
 
+
   // NOT normalize xsi:type / preserve unknown prefix in value
   test({
     xml: (
@@ -1770,6 +1923,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:foo' ],
     ],
   });
+
 
   // NOT normalize nested xsi:type
   test({
@@ -1787,6 +1941,7 @@ describe('elements', function() {
     ],
   });
 
+
   // normalize nested prefixed xsi:type
   test({
     xml: (
@@ -1803,6 +1958,7 @@ describe('elements', function() {
     ],
   });
 
+
   // normalize nested xsi:type / preserve unknown prefix in value
   test({
     xml: (
@@ -1818,6 +1974,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:foo' ],
     ],
   });
+
 
   // attributes / missing namespace for prefixed
   test({
@@ -1836,6 +1993,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: (
       '<foo xmlns="http://foo">' +
@@ -1852,6 +2010,7 @@ describe('elements', function() {
     ],
   });
 
+
   // attributes / missing namespace for prefixed / default ns
   test({
     xml: (
@@ -1865,6 +2024,7 @@ describe('elements', function() {
     ],
   });
 
+
   // whitespace / BOM at start
   test({
     xml: '\uFEFF<div>\uFEFF</div>',
@@ -1875,6 +2035,7 @@ describe('elements', function() {
     ],
   });
 
+
   // whitespace / _ at start
   test({
     xml: ' \uFEFF<div />',
@@ -1883,6 +2044,7 @@ describe('elements', function() {
       [ 'closeTag', 'div' ],
     ],
   });
+
 
   // cyrillic in text
   test({
@@ -1894,6 +2056,7 @@ describe('elements', function() {
     ],
   });
 
+
   // kanji in attribute value
   test({
     xml: '<P foo="误" />',
@@ -1902,6 +2065,7 @@ describe('elements', function() {
       [ 'closeTag', 'P' ],
     ],
   });
+
 
   // nested namespace re-declaration
   test({
@@ -1928,6 +2092,7 @@ describe('elements', function() {
     ],
   });
 
+
   // local namespace re-declaration
   test({
     xml: '<e:root xmlns:e="http://extensions" xmlns:e="http://other" />',
@@ -1938,6 +2103,7 @@ describe('elements', function() {
       [ 'closeTag', 'e:root' ]
     ],
   });
+
 
   // local namespace re-declaration / default namespace
   test({
@@ -1950,6 +2116,7 @@ describe('elements', function() {
     ],
   });
 
+
   // local attribute re-declaration / no ns
   test({
     xml: '<root a="A" a="B" />',
@@ -1959,6 +2126,7 @@ describe('elements', function() {
       [ 'closeTag', 'root' ]
     ],
   });
+
 
   // local attribute re-declaration / with namespace
   test({
@@ -1970,6 +2138,7 @@ describe('elements', function() {
       [ 'closeTag', 'ns0:root' ]
     ],
   });
+
 
   // local attribute re-declaration / with other namespace
   test({
@@ -1986,6 +2155,7 @@ describe('elements', function() {
     ],
   });
 
+
   // Should not throw with '>' in attribute value of regular  element (#17)
   test({
     xml: '<doc><element id="sample>error"></element></doc>',
@@ -1997,6 +2167,7 @@ describe('elements', function() {
       [ 'closeTag', 'doc', false ],
     ],
   });
+
 
   test({
     xml: '<doc> \n<element id="sample>error" > \n </element></doc>',
@@ -2011,6 +2182,7 @@ describe('elements', function() {
     ],
   });
 
+
   // should handle > in attribute name
   test({
     xml: '<doc><element fo>o="FOO" bar="BAR" /></doc>',
@@ -2023,6 +2195,7 @@ describe('elements', function() {
       [ 'error', 'closing tag mismatch' ],
     ],
   });
+
 
   // should handle > between attributes
   test({
@@ -2049,6 +2222,7 @@ describe('elements', function() {
     ],
   });
 
+
   // should handle > after tag name
   test({
     xml: '<doc><element />></doc>',
@@ -2062,6 +2236,7 @@ describe('elements', function() {
     ],
   });
 
+
   // should handle > in tag name
   test({
     xml: '<doc><element>/></doc>',
@@ -2074,6 +2249,7 @@ describe('elements', function() {
     ],
   });
 
+
   // should not throw with '>' in attribute value of self-closing element (#17)
   test({
     xml: '<doc><element id="sample>error" /></doc>',
@@ -2085,6 +2261,7 @@ describe('elements', function() {
       [ 'closeTag', 'doc', false ],
     ],
   });
+
 
   test({
     xml: '<doc> \n<element id="sample>error"\n /> </doc>',
@@ -2099,6 +2276,7 @@ describe('elements', function() {
     ],
   });
 
+
   // should not throw with '>' in attribute value of self-closing element at the end of the document
   test({
     xml: '<doc></doc><element id="sample>error" />',
@@ -2111,6 +2289,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<doc></doc><element id="sample>error" />\n ',
     ns: true,
@@ -2121,6 +2300,7 @@ describe('elements', function() {
       [ 'closeTag', 'element', true ],
     ],
   });
+
 
   // should not throw with '>' in attribute value of self-closing element at the end of the document
   test({
@@ -2135,6 +2315,7 @@ describe('elements', function() {
     ]
   });
 
+
   test({
     xml: '<doc></doc><!-- !>>> --> <element id="sample>error" />',
     ns: true,
@@ -2146,6 +2327,7 @@ describe('elements', function() {
       [ 'closeTag', 'element', true ],
     ]
   });
+
 
   // should handle > in content
   test({
@@ -2160,6 +2342,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<doc><element foo=\'FO"O\'> bar="BAR" /></element></doc>',
     ns: true,
@@ -2172,6 +2355,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<doc><element foo="FO\'O"> bar="BAR" /></doc>',
     ns: true,
@@ -2182,6 +2366,7 @@ describe('elements', function() {
       [ 'error', 'closing tag mismatch' ]
     ],
   });
+
 
   test({
     xml: '<doc><element foo=\'FO"O\'> bar="BAR" /></doc>',
@@ -2194,6 +2379,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<doc><element foo="FO\'O"> bar="BAR" /></doc>',
     ns: true,
@@ -2204,6 +2390,7 @@ describe('elements', function() {
       [ 'error', 'closing tag mismatch' ]
     ],
   });
+
 
   test({
     xml: '<doc><!-- foo=\'FO"O\' --> bar="BAR" ></doc>',
@@ -2216,6 +2403,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<doc><! foo="FO\'O" > bar="BAR" ></doc>',
     ns: true,
@@ -2226,6 +2414,7 @@ describe('elements', function() {
       [ 'closeTag', 'doc', false ]
     ],
   });
+
 
   test({
     xml: '<doc><! foo=\'FO"O\' > bar="BAR" ></doc>',
@@ -2238,6 +2427,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<doc><element foo="FOO>',
     ns: true,
@@ -2248,6 +2438,7 @@ describe('elements', function() {
       [ 'error', 'unexpected end of file' ]
     ],
   });
+
 
   test({
     xml: '<doc><element foo=\'FOO>',
@@ -2260,6 +2451,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<doc><! element foo="FOO >',
     ns: true,
@@ -2270,6 +2462,7 @@ describe('elements', function() {
     ],
   });
 
+
   test({
     xml: '<doc><! element foo=\'FOO >',
     ns: true,
@@ -2279,6 +2472,7 @@ describe('elements', function() {
       [ 'error', 'unexpected end of file' ]
     ],
   });
+
 
   test({
     xml: '<doc>&#0;',
@@ -2312,6 +2506,7 @@ describe('elements', function() {
     ],
   });
 
+
   // repeated tag name across shadowed scope boundary
   test({
     xml: (
@@ -2334,6 +2529,7 @@ describe('elements', function() {
       [ 'closeTag', 'root' ],
     ],
   });
+
 
   // self-closed element declarations, restored after close
   test({
