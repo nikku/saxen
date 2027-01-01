@@ -290,6 +290,34 @@ describe('modes', function() {
       assert.deepEqual(ns, {});
     });
 
+
+    it('exposing originalName without namespace handling', function() {
+
+      // given
+      var parser = new Parser({ proxy: true });
+
+      var names = [];
+
+      parser.on('openTag', function(el) {
+        names.push([ 'open', el.name, el.originalName ]);
+      });
+
+      parser.on('closeTag', function(el) {
+        names.push([ 'close', el.name, el.originalName ]);
+      });
+
+      // when
+      parser.parse('<a:root><b /></a:root>');
+
+      // then
+      assert.deepEqual(names, [
+        [ 'open', 'a:root', 'a:root' ],
+        [ 'open', 'b', 'b' ],
+        [ 'close', 'b', 'b' ],
+        [ 'close', 'a:root', 'a:root' ]
+      ]);
+    });
+
   });
 
 
