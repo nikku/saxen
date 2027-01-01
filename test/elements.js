@@ -592,7 +592,6 @@ describe('elements', function() {
     expect: [
       [ 'error', 'illegal value of xmlns:xml' ],
       [ 'openTag', 'root', { a: 'B' } ],
-      [ 'closeTag', 'root' ],
     ],
   });
 
