@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "lib": [ "ES2022" ],
+    "module": "nodenext",
+    "noEmit": true,
+    "strict": true,
+    "types": []
+  },
+  "include": [
+    "./lib/**/*.d.ts",
+    "./test/**/*.ts"
+  ]
+}
