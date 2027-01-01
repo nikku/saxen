@@ -10,6 +10,7 @@ ___Note:__ Yet to be released changes appear here._
 * `FIX`: expose `originalName` in proxy mode without namespace handling ([#70](https://github.com/nikku/saxen/pull/70))
 * `FIX`: stop parsing on illegal `xmlns:xml` declaration in namespace mode ([#69](https://github.com/nikku/saxen/pull/69))
 * `FIX`: reject elements using the reserved `xmlns` prefix in namespace mode ([#69](https://github.com/nikku/saxen/pull/69))
+* `FIX`: keep prefix of attributes in the default namespace ([#72](https://github.com/nikku/saxen/pull/72))
 * `CHORE`: ship library sources, drop pre-built `dist` ([#67](https://github.com/nikku/saxen/pull/67))
 
 ### Breaking Changes
@@ -17,6 +18,7 @@ ___Note:__ Yet to be released changes appear here._
 * `Parser#parse` and `Parser#end` no longer return an error. Register an `error` hook to handle errors; without one, they are thrown.
 * In namespace mode, an illegal `xmlns:xml` declaration now stops parsing, like any other error. Without namespace handling, it is no longer reported.
 * In namespace mode, elements using the reserved `xmlns` prefix (`<xmlns:foo />`) are reported as an error. They used to end up in the default namespace.
+* In namespace mode, prefixed attributes in the default namespace keep their prefix: With `xmlns="http://my"` and `xmlns:p="http://my"`, `p:id` is reported as `ns0:id`, no longer as `id`.
 
 ## 13.0.1
 
