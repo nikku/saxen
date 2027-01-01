@@ -1695,6 +1695,40 @@ describe('elements', function() {
   });
 
 
+  // reserved <xmlns> prefix used on element
+  test({
+    xml: '<root xmlns="http://foo"><xmlns:bar /></root>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'ns0:root' ],
+      [ 'error', 'missing namespace on <xmlns:bar>' ],
+    ],
+  });
+
+
+  // illegally declared <xmlns> prefix used on element
+  test({
+    xml: '<root xmlns="http://foo" xmlns:xmlns="http://bar"><xmlns:bar /></root>',
+    ns: true,
+    expect: [
+      [ 'warn', 'illegal declaration of xmlns' ],
+      [ 'openTag', 'ns0:root' ],
+      [ 'error', 'missing namespace on <xmlns:bar>' ],
+    ],
+  });
+
+
+  // prefix starting with <xmlns>
+  test({
+    xml: '<xmlnsfoo:bar xmlns:xmlnsfoo="http://foo" />',
+    ns: true,
+    expect: [
+      [ 'openTag', 'xmlnsfoo:bar', { 'xmlns:xmlnsfoo': 'http://foo' } ],
+      [ 'closeTag', 'xmlnsfoo:bar' ],
+    ],
+  });
+
+
   // illegal namespace prefix
   test({
     xml: (
