@@ -8,51 +8,55 @@ import {
 
 describe('decode', function() {
 
-  it('should decode entities', function() {
+  describe('should decode predefined entity', function() {
 
-    var parser = new Parser();
+    [
+      [ '&amp;', '&' ],
+      [ '&apos;', '\'' ],
+      [ '&gt;', '>' ],
+      [ '&lt;', '<' ],
+      [ '&quot;', '"' ],
+      [ '&QUOT;', '"' ]
+    ].forEach(function([ encoded, expected ]) {
 
-    parser.ns();
+      it(encoded, function() {
+        assert.equal(decode(encoded), expected);
+      });
 
-    var counter = 0;
-
-    parser.on('openTag', function(el, getAttrs, decodeEntities) {
-      counter++;
-
-      var attrs = getAttrs();
-
-      assert.strictEqual(decodeEntities, decode);
-
-      assert.equal(decodeEntities(attrs.encoded), '&\'><"&Quot;"\'&{İ&raquo;&constructor;');
     });
 
-    var specialChars = [
-      '&amp;',
-      '&apos;',
-      '&gt;',
-      '&lt;',
-      '&quot;',
-      '&Quot;',
-      '&QUOT;',
-      '&#39;',
-      '&#38;',
-      '&#0123;',
-      '&#x0130;',
-      '&raquo;',
-      '&constructor;'
-    ];
-
-    // when
-    parser.parse('<root xmlns="http://ns" encoded="' + specialChars.join('') + '" />');
-
-    // then
-    assert.ok(counter === 1, 'parsed one node');
   });
 
 
-  it('should decode legal character references including astral characters', function() {
-    assert.equal(decode('&#9;&#10;&#13;&#32;&#xD7FF;&#xE000;&#xFFFD;&#x10000;&#1114111;&amp;#0;'),
-      '\t\n\r \uD7FF\uE000\uFFFD\u{10000}\u{10FFFF}&#0;');
+  describe('should keep unknown entity', function() {
+
+    [
+      '&Quot;',
+      '&raquo;',
+      '&constructor;'
+    ].forEach(function(encoded) {
+
+      it(encoded, function() {
+        assert.equal(decode(encoded), encoded);
+      });
+
+    });
+
+  });
+
+
+  it('should decode decimal character references', function() {
+    assert.equal(decode('&#9;&#10;&#13;&#38;&#0123;'), '\t\n\r&{');
+  });
+
+
+  it('should decode hex character references', function() {
+    assert.equal(decode('&#x0130;&#xD7FF;&#xd7ff;&#xE000;&#xFFFD;'), '\u0130\uD7FF\uD7FF\uE000\uFFFD');
+  });
+
+
+  it('should decode astral character references', function() {
+    assert.equal(decode('&#x10000;&#x10FFFF;&#1114111;'), '\u{10000}\u{10FFFF}\u{10FFFF}');
   });
 
 
@@ -61,29 +65,89 @@ describe('decode', function() {
     // given
     var outOfRange = '&#x110000;&#1114112;&#' + '9'.repeat(400) + ';';
 
-    // when
-    var decoded = decode(outOfRange + '&lt;');
-
     // then
-    assert.equal(decoded, outOfRange + '<');
+    assert.equal(decode(outOfRange), outOfRange);
   });
 
 
-  it('should keep out of range character references in comments', function() {
+  describe('should keep malformed reference', function() {
 
-    // given
-    var parser = new Parser();
-    var comments = [];
+    [
+      '&',
+      '&lt',
+      '&#;',
+      '&#38',
+      '&#x;',
+      '&#X41;'
+    ].forEach(function(malformed) {
 
-    parser.on('comment', function(value, decodeEntities) {
-      comments.push(decodeEntities(value));
+      it(malformed, function() {
+        var text = 'a ' + malformed + ' b';
+
+        assert.equal(decode(text), text);
+      });
+
     });
 
-    // when
-    parser.parse('<root><!--&#x110000;--></root>');
+  });
 
-    // then
-    assert.deepEqual(comments, [ '&#x110000;' ]);
+
+  it('should decode once', function() {
+    assert.equal(decode('&amp;lt;&amp;#38;'), '&lt;&#38;');
+  });
+
+
+  it('should decode within text', function() {
+    assert.equal(decode('a &lt; b &amp;&amp; c &#62; d'), 'a < b && c > d');
+  });
+
+
+  it('should decode next to kept references', function() {
+    assert.equal(decode('&#x110000;&lt;&raquo;&gt;&#;&amp;'), '&#x110000;<&raquo;>&#;&');
+  });
+
+
+  describe('should be passed to hook', function() {
+
+    it('openTag', function() {
+
+      // given
+      var parser = new Parser();
+      var decoder;
+
+      parser.on('openTag', function(name, getAttrs, decodeEntities) {
+        decoder = decodeEntities;
+      });
+
+      // when
+      parser.parse('<root />');
+
+      // then
+      assert.strictEqual(decoder, decode);
+    });
+
+
+    [ 'closeTag', 'text', 'comment', 'attention' ].forEach(function(hook) {
+
+      it(hook, function() {
+
+        // given
+        var parser = new Parser();
+        var decoder;
+
+        parser.on(hook, function(value, decodeEntities) {
+          decoder = decodeEntities;
+        });
+
+        // when
+        parser.parse('<!DOCTYPE root><root>text<!--comment--></root>');
+
+        // then
+        assert.strictEqual(decoder, decode);
+      });
+
+    });
+
   });
 
 });
