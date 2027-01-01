@@ -774,6 +774,25 @@ describe('stream', function() {
       assert.equal(result.error.message, 'missing start tag');
     });
 
+
+    it('should stop on illegal xmlns:xml', function() {
+
+      // given
+      var chunks = [
+        '<root><a xmlns:xml="http://foo" /><b />',
+        '<c /></root>'
+      ];
+
+      // when
+      var result = collect(chunks, { ns: {} });
+
+      // then
+      assert.equal(result.error.message, 'illegal value of xmlns:xml');
+      assert.deepEqual(result.events, [
+        [ 'openTag', 'root', {} ]
+      ]);
+    });
+
   });
 
 
