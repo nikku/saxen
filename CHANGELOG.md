@@ -6,6 +6,8 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 
 ___Note:__ Yet to be released changes appear here._
 
+## 14.0.0
+
 * `FEAT`: do not return errors from `Parser#parse` and `Parser#end` ([#68](https://github.com/nikku/saxen/pull/68))
 * `FEAT`: add type definitions ([#73](https://github.com/nikku/saxen/pull/73))
 * `FIX`: always provide `data` in parse context ([#73](https://github.com/nikku/saxen/pull/73))
