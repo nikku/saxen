@@ -7,6 +7,8 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 ___Note:__ Yet to be released changes appear here._
 
 * `FEAT`: do not return errors from `Parser#parse` and `Parser#end` ([#68](https://github.com/nikku/saxen/pull/68))
+* `FEAT`: add type definitions ([#73](https://github.com/nikku/saxen/pull/73))
+* `FIX`: always provide `data` in parse context ([#73](https://github.com/nikku/saxen/pull/73))
 * `FIX`: expose `originalName` in proxy mode without namespace handling ([#70](https://github.com/nikku/saxen/pull/70))
 * `FIX`: stop parsing on illegal `xmlns:xml` declaration in namespace mode ([#69](https://github.com/nikku/saxen/pull/69))
 * `FIX`: reject elements using the reserved `xmlns` prefix in namespace mode ([#69](https://github.com/nikku/saxen/pull/69))

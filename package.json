@@ -2,14 +2,20 @@
   "name": "saxen",
   "description": "A tiny, super fast, namespace aware sax-style XML parser written in plain JavaScript",
   "scripts": {
-    "all": "run-s lint test-coverage test-fuzz test-perf",
+    "all": "run-s lint generate-types test-coverage test-fuzz test-perf",
     "lint": "eslint .",
+    "clean": "node -e \"fs.globSync('lib/**/*.d.ts').forEach(f => fs.rmSync(f))\"",
+    "generate-types": "run-s generate-types:*",
+    "generate-types:generate": "run-s clean && bio-dts -r lib",
+    "generate-types:test": "tsc",
     "test": "mocha test/*.js",
     "test-coverage": "c8 --reporter=lcov --reporter=html npm test",
     "test-fuzz": "mocha test/fuzz/index.js",
-    "test-perf": "node test/perf/index.cjs"
+    "test-perf": "node test/perf/index.cjs",
+    "prepack": "run-s generate-types"
   },
   "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
   "type": "module",
   "exports": {
     ".": "./lib/index.js",
@@ -46,12 +52,14 @@
     "url": "https://github.com/nikku/saxen"
   },
   "devDependencies": {
+    "bio-dts": "^0.16.2",
     "c8": "^12.0.0",
     "eslint": "^9.39.5",
     "eslint-plugin-bpmn-io": "^2.5.0",
     "mocha": "^12.0.3",
     "npm-run-all2": "^9.1.0",
-    "table": "^6.10.4"
+    "table": "^6.10.4",
+    "typescript": "^5.9.3"
   },
   "files": [
     "lib"
