@@ -6,8 +6,13 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FEAT`: do not return errors from `Parser#parse` and `Parser#end` ([#68](https://github.com/nikku/saxen/pull/68))
 * `FIX`: expose `originalName` in proxy mode without namespace handling ([#70](https://github.com/nikku/saxen/pull/70))
 * `CHORE`: ship library sources, drop pre-built `dist` ([#67](https://github.com/nikku/saxen/pull/67))
+
+### Breaking Changes
+
+* `Parser#parse` and `Parser#end` no longer return an error. Register an `error` hook to handle errors; without one, they are thrown.
 
 ## 13.0.1
 

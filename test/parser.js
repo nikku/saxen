@@ -152,7 +152,7 @@ describe('parser', function() {
         contexts.push(getContext());
       });
 
-      assert.ifError(parser.parse(xml));
+      parser.parse(xml);
 
       return contexts;
     }
@@ -207,10 +207,9 @@ describe('parser', function() {
       });
 
       // when
-      var error = parser.parse('<root><stop /><a /></root>');
+      parser.parse('<root><stop /><a /></root>');
 
       // then
-      assert.equal(error, null);
       assert.deepEqual(events, [ 'root', 'stop' ]);
     });
 
