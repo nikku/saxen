@@ -49,6 +49,45 @@ describe('errors', function() {
   });
 
 
+  describe('illegal xmlns:xml', function() {
+
+    const xml = '<root xmlns:xml="http://foo" />';
+
+
+    it('should report with namespace handling, without reading attributes', function() {
+
+      // given
+      const errors = [];
+
+      const parser = new Parser()
+        .ns()
+        .on('openTag', function() { })
+        .on('error', function(err) {
+          errors.push(err.message);
+        });
+
+      // when
+      parser.parse(xml);
+
+      // then
+      assert.deepEqual(errors, [ 'illegal value of xmlns:xml' ]);
+    });
+
+
+    it('should throw without an error listener', function() {
+
+      // given
+      const parser = new Parser().ns();
+
+      // then
+      assert.throws(function() {
+        parser.parse(xml);
+      }, /illegal value of xmlns:xml/);
+    });
+
+  });
+
+
   describe('error handler', function() {
 
     it('should NOT pass to #onError', function() {

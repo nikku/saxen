@@ -590,8 +590,8 @@ describe('elements', function() {
   test({
     xml: '<root xmlns:xml="http://foo" a="B"></root>',
     expect: [
-      [ 'error', 'illegal value of xmlns:xml' ],
-      [ 'openTag', 'root', { a: 'B' } ],
+      [ 'openTag', 'root', { 'xmlns:xml': 'http://foo', a: 'B' } ],
+      [ 'closeTag', 'root' ],
     ],
   });
 
@@ -1667,6 +1667,30 @@ describe('elements', function() {
     expect: [
       [ 'openTag', 'foo', { 'xmlns:xml': 'http://www.w3.org/XML/1998/namespace', 'xml:lang': 'en' }, true ],
       [ 'closeTag', 'foo', true ],
+    ],
+  });
+
+
+  // legally re-declared <xml> prefix, encoded
+  test({
+    xml: '<foo xmlns:xml="http://www.w3.org/XML/1998/nam&#101;space" xml:lang="en"/>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'foo', {
+        'xmlns:xml': 'http://www.w3.org/XML/1998/nam&#101;space',
+        'xml:lang': 'en'
+      } ],
+      [ 'closeTag', 'foo' ],
+    ],
+  });
+
+
+  // illegally re-declared <xml> prefix
+  test({
+    xml: '<foo xmlns:xml="http://foo" b:a="1" xmlns:xml="http://bar"><bar /></foo>',
+    ns: true,
+    expect: [
+      [ 'error', 'illegal value of xmlns:xml' ],
     ],
   });
 

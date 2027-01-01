@@ -8,11 +8,13 @@ ___Note:__ Yet to be released changes appear here._
 
 * `FEAT`: do not return errors from `Parser#parse` and `Parser#end` ([#68](https://github.com/nikku/saxen/pull/68))
 * `FIX`: expose `originalName` in proxy mode without namespace handling ([#70](https://github.com/nikku/saxen/pull/70))
+* `FIX`: stop parsing on illegal `xmlns:xml` declaration in namespace mode ([#69](https://github.com/nikku/saxen/pull/69))
 * `CHORE`: ship library sources, drop pre-built `dist` ([#67](https://github.com/nikku/saxen/pull/67))
 
 ### Breaking Changes
 
 * `Parser#parse` and `Parser#end` no longer return an error. Register an `error` hook to handle errors; without one, they are thrown.
+* In namespace mode, an illegal `xmlns:xml` declaration now stops parsing, like any other error. Without namespace handling, it is no longer reported.
 
 ## 13.0.1
 
