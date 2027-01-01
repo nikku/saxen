@@ -65,7 +65,7 @@ In contrast to `error`, `warn` receives recoverable errors, such as malformed at
 In [proxy mode](#proxy-mode), `openTag` and `closeTag` a view of the current element replaces the raw element name. In addition element attributes are not passed as a getter to `openTag`. Instead, they get exposed via the `element.attrs`:
 
 * `openTag(element, decodeEntities, selfClosing, contextGetter)`
-* `closeTag(element, selfClosing, contextGetter)`
+* `closeTag(element, decodeEntities, selfClosing, contextGetter)`
 
 
 ## Namespace Handling
