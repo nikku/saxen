@@ -2150,6 +2150,20 @@ describe('elements', function() {
   });
 
 
+  // prefixed attribute in element namespace / WordprocessingML
+  test({
+    xml: '<w:jc xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:val="center" />',
+    ns: true,
+    expect: [
+      [ 'openTag', 'w:jc', {
+        'xmlns:w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main',
+        'w:val': 'center'
+      } ],
+      [ 'closeTag', 'w:jc' ]
+    ],
+  });
+
+
   // local attribute re-declaration / via other prefix
   test({
     xml: '<root xmlns:a="http://my" xmlns:b="http://my" a:id="A" b:id="B" />',
