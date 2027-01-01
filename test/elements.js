@@ -2150,6 +2150,47 @@ describe('elements', function() {
   });
 
 
+  // local attribute re-declaration / via other prefix
+  test({
+    xml: '<root xmlns:a="http://my" xmlns:b="http://my" a:id="A" b:id="B" />',
+    ns: true,
+    expect: [
+      [ 'warn', 'attribute <b:id> already defined' ],
+      [ 'openTag', 'root', {
+        'xmlns:a': 'http://my',
+        'xmlns:b': 'http://my',
+        'a:id': 'A'
+      } ],
+      [ 'closeTag', 'root' ]
+    ],
+  });
+
+
+  // local attribute re-declaration / via other, inherited prefix
+  test({
+    xml: '<root xmlns:a="http://my" xmlns:b="http://my"><child a:id="A" b:id="B" /></root>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'root', { 'xmlns:a': 'http://my', 'xmlns:b': 'http://my' } ],
+      [ 'warn', 'attribute <b:id> already defined' ],
+      [ 'openTag', 'child', { 'a:id': 'A' } ],
+      [ 'closeTag', 'child' ],
+      [ 'closeTag', 'root' ]
+    ],
+  });
+
+
+  // attribute named like Object.prototype member
+  test({
+    xml: '<root constructor="A" />',
+    ns: true,
+    expect: [
+      [ 'openTag', 'root', { constructor: 'A' } ],
+      [ 'closeTag', 'root' ]
+    ],
+  });
+
+
   // prefixed attribute in default namespace
   test({
     xml: '<root xmlns="http://my" xmlns:p="http://my" id="A" p:id="B" />',

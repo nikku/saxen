@@ -11,6 +11,7 @@ ___Note:__ Yet to be released changes appear here._
 * `FIX`: stop parsing on illegal `xmlns:xml` declaration in namespace mode ([#69](https://github.com/nikku/saxen/pull/69))
 * `FIX`: reject elements using the reserved `xmlns` prefix in namespace mode ([#69](https://github.com/nikku/saxen/pull/69))
 * `FIX`: keep prefix of attributes in the default namespace ([#72](https://github.com/nikku/saxen/pull/72))
+* `FIX`: warn on attributes declared twice via different prefixes of the same namespace ([#72](https://github.com/nikku/saxen/pull/72))
 * `CHORE`: ship library sources, drop pre-built `dist` ([#67](https://github.com/nikku/saxen/pull/67))
 
 ### Breaking Changes
@@ -19,6 +20,7 @@ ___Note:__ Yet to be released changes appear here._
 * In namespace mode, an illegal `xmlns:xml` declaration now stops parsing, like any other error. Without namespace handling, it is no longer reported.
 * In namespace mode, elements using the reserved `xmlns` prefix (`<xmlns:foo />`) are reported as an error. They used to end up in the default namespace.
 * In namespace mode, prefixed attributes in the default namespace keep their prefix: With `xmlns="http://my"` and `xmlns:p="http://my"`, `p:id` is reported as `ns0:id`, no longer as `id`.
+* In namespace mode, attributes declared twice via different prefixes of the same namespace are reported with a warning, and the first value is kept. Previously the last one silently won.
 
 ## 13.0.1
 
