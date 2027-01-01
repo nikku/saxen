@@ -39,11 +39,10 @@ describe('errors', function() {
         errors.push([ err, getContext() ]);
       });
 
-      var result = parser.parse(xml);
+      parser.parse(xml);
 
       assert.equal(errors.length, 1);
-      assert.strictEqual(result, errors[0][0]);
-      assert.equal(result.message, 'invalid character reference');
+      assert.equal(errors[0][0].message, 'invalid character reference');
       assert.equal(errors[0][1].column, xml.indexOf('&#0;'));
     }
 
@@ -106,6 +105,32 @@ describe('errors', function() {
 
       // then
       assert.throws(parse, /unclosed tag/);
+    });
+
+
+    it('should not return handled error from #parse', function() {
+
+      // given
+      var parser = new Parser().on('error', function() {});
+
+      // when
+      var result = parser.parse('<root');
+
+      // then
+      assert.strictEqual(result, undefined);
+    });
+
+
+    it('should not return handled error from #end', function() {
+
+      // given
+      var parser = new Parser().on('error', function() {});
+
+      // when
+      var result = parser.write('<root').end();
+
+      // then
+      assert.strictEqual(result, undefined);
     });
 
 

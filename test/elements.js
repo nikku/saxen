@@ -2627,10 +2627,9 @@ describe('elements', function() {
       });
 
       // when
-      var err = parser.parse(xml);
+      parser.parse(xml);
 
       // then
-      assert.ifError(err);
       assert.equal(count, depth + 1);
       assert.equal(lastName, 'p' + (depth - 1) + ':e');
     });
@@ -2669,10 +2668,9 @@ describe('elements', function() {
         });
 
         // when
-        var err = parser.parse(xml);
+        parser.parse(xml);
 
         // then
-        assert.ifError(err);
         assert.equal(count, children + 1);
       });
 
@@ -2693,10 +2691,9 @@ describe('elements', function() {
         });
 
         // when
-        var err = parser.parse(xml);
+        parser.parse(xml);
 
         // then
-        assert.ifError(err);
         assert.deepEqual([ ...uris ], [ undefined, 'urn:x' ]);
       });
 

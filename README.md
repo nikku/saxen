@@ -139,7 +139,7 @@ parser
   .end();
 ```
 
-Chunks may split anywhere; the parser may buffer input before emitting the corresponding events. Calling `end` flushes the stream and reports an error (via the `error` hook and as the return value) if the buffered remainder is incomplete.
+Chunks may split anywhere; the parser may buffer input before emitting the corresponding events. Calling `end` flushes the stream and reports an error if the buffered remainder is incomplete.
 
 The `write` / `end` pair mirrors Node's [writable stream](https://nodejs.org/api/stream.html#class-streamwritable) contract, making it straightforward to wire the parser up as a stream sink.
 

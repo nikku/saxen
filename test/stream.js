@@ -66,7 +66,7 @@ function collect(chunks, options) {
     parser.write(chunk);
   });
 
-  error = parser.end() || error;
+  parser.end();
 
   return { events: events, contexts: contexts, error: error };
 }
@@ -148,7 +148,7 @@ function collectProxy(chunks, options) {
     parser.write(chunk);
   });
 
-  error = parser.end() || error;
+  parser.end();
 
   return { events: events, error: error };
 }
@@ -352,7 +352,8 @@ describe('stream', function() {
 
       parser.write('<root>&#0;</root>').write('<later/>');
 
-      assert.strictEqual(parser.end(), errors[0]);
+      parser.end();
+
       assert.equal(errors.length, 1);
       assert.deepEqual(events, [ 'root' ]);
     });
@@ -744,12 +745,11 @@ describe('stream', function() {
       assert.equal(error, undefined, 'no error while streaming');
 
       // when
-      var returnError = parser.end();
+      parser.end();
 
       // then
-      assert.ok(returnError, 'error returned');
-      assert.equal(returnError.message, 'unclosed tag');
-      assert.strictEqual(error, returnError);
+      assert.ok(error, 'error reported');
+      assert.equal(error.message, 'unclosed tag');
     });
 
 
@@ -893,10 +893,9 @@ describe('stream', function() {
       parser.write('<root><stop>');
 
       // when
-      var error = parser.end();
+      parser.end();
 
       // then
-      assert.equal(error, null);
       assert.deepEqual(events, [ 'root', 'stop' ]);
     });
 
