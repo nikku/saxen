@@ -140,6 +140,31 @@ describe('parser', function() {
     });
 
 
+    it('should provide <data> when reading attributes after parsing', function() {
+
+      // given
+      var parser = new Parser();
+      var readAttrs;
+      var context;
+
+      parser.on('openTag', function(name, getAttrs) {
+        readAttrs = getAttrs;
+      });
+
+      parser.on('warn', function(warning, getContext) {
+        context = getContext();
+      });
+
+      parser.parse('<root a />');
+
+      // when
+      readAttrs();
+
+      // then
+      assert.deepEqual(context, { data: '', line: 0, column: 0 });
+    });
+
+
     function collectWarningContexts(xml) {
       var parser = new Parser();
       var contexts = [];
