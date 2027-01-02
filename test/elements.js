@@ -642,7 +642,7 @@ describe('elements', function() {
   test({
     xml: '<root =attr1="first" a="B" />',
     expect: [
-      [ 'warn', 'illegal first char attribute name' ],
+      [ 'warn', 'illegal attribute name <=attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -652,7 +652,7 @@ describe('elements', function() {
   test({
     xml: '<root .attr1="first" a="B" />',
     expect: [
-      [ 'warn', 'illegal first char attribute name' ],
+      [ 'warn', 'illegal attribute name <.attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -696,8 +696,8 @@ describe('elements', function() {
   test({
     xml: '<root $attr1="first" ☂attr1="first" attr2="second"/>',
     expect: [
-      [ 'warn', 'illegal first char attribute name' ],
-      [ 'warn', 'illegal first char attribute name' ],
+      [ 'warn', 'illegal attribute name <$attr1>' ],
+      [ 'warn', 'illegal attribute name <☂attr1>' ],
       [ 'openTag', 'root', { attr2: 'second' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -718,7 +718,7 @@ describe('elements', function() {
   test({
     xml: '<root <attr1="first" attr2="second"/>',
     expect: [
-      [ 'warn', 'illegal first char attribute name' ],
+      [ 'warn', 'illegal attribute name <<attr1>' ],
       [ 'openTag', 'root', { attr2: 'second' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -729,7 +729,18 @@ describe('elements', function() {
   test({
     xml: '<root attr1☂="first" attr2="second"/>',
     expect: [
-      [ 'warn', 'illegal attribute name char' ],
+      [ 'warn', 'illegal attribute name <attr1☂>' ],
+      [ 'openTag', 'root', { attr2: 'second' }, true ],
+      [ 'closeTag', 'root', true ],
+    ],
+  });
+
+
+  // attributes / warnings / multiple illegal attribute name chars
+  test({
+    xml: '<root $attr$$="first" attr2="second"/>',
+    expect: [
+      [ 'warn', 'illegal attribute name <$attr$$>' ],
       [ 'openTag', 'root', { attr2: 'second' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -783,7 +794,7 @@ describe('elements', function() {
   test({
     xml: '<root ·attr1="first" attr2="second"/>',
     expect: [
-      [ 'warn', 'illegal first char attribute name' ],
+      [ 'warn', 'illegal attribute name <·attr1>' ],
       [ 'openTag', 'root', { attr2: 'second' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -794,7 +805,7 @@ describe('elements', function() {
   test({
     xml: '<root a×b="first" attr2="second"/>',
     expect: [
-      [ 'warn', 'illegal attribute name char' ],
+      [ 'warn', 'illegal attribute name <a×b>' ],
       [ 'openTag', 'root', { attr2: 'second' }, true ],
       [ 'closeTag', 'root', true ],
     ],
