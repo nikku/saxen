@@ -27,7 +27,7 @@ describe('errors', function() {
     it('should throw an invalid reference error without an error listener', function() {
       assert.throws(function() {
         new Parser().parse('<root>&#0;</root>');
-      }, /invalid character reference/);
+      }, /illegal character reference/);
     });
 
 
@@ -42,7 +42,7 @@ describe('errors', function() {
       parser.parse(xml);
 
       assert.equal(errors.length, 1);
-      assert.equal(errors[0][0].message, 'invalid character reference');
+      assert.equal(errors[0][0].message, 'illegal character reference');
       assert.equal(errors[0][1].column, xml.indexOf('&#0;'));
     }
 
@@ -70,7 +70,7 @@ describe('errors', function() {
       parser.parse(xml);
 
       // then
-      assert.deepEqual(errors, [ 'illegal value of xmlns:xml' ]);
+      assert.deepEqual(errors, [ 'illegal declaration of <xmlns:xml>' ]);
     });
 
 
@@ -82,7 +82,7 @@ describe('errors', function() {
       // then
       assert.throws(function() {
         parser.parse(xml);
-      }, /illegal value of xmlns:xml/);
+      }, /illegal declaration of <xmlns:xml>/);
     });
 
   });

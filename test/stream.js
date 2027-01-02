@@ -334,11 +334,11 @@ describe('stream', function() {
       ]);
 
       var invalidText = collect([ '<root>&#x', 'D800;</root><later/>' ]);
-      assert.equal(invalidText.error.message, 'invalid character reference');
+      assert.equal(invalidText.error.message, 'illegal character reference');
       assert.deepEqual(invalidText.events, [ [ 'openTag', 'root', {} ] ]);
 
       var invalidAttr = collect([ '<root a="&#', '0;"/><later/>' ]);
-      assert.equal(invalidAttr.error.message, 'invalid character reference');
+      assert.equal(invalidAttr.error.message, 'illegal character reference');
       assert.deepEqual(invalidAttr.events, []);
     });
 
@@ -787,7 +787,7 @@ describe('stream', function() {
       var result = collect(chunks, { ns: {} });
 
       // then
-      assert.equal(result.error.message, 'illegal value of xmlns:xml');
+      assert.equal(result.error.message, 'illegal declaration of <xmlns:xml>');
       assert.deepEqual(result.events, [
         [ 'openTag', 'root', {} ]
       ]);
