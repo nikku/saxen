@@ -7,6 +7,8 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 ___Note:__ Yet to be released changes appear here._
 
 * `FEAT`: reject malformed namespaced names in namespace mode ([#78](https://github.com/nikku/saxen/pull/78))
+* `FEAT`: unify error messages ([#79](https://github.com/nikku/saxen/pull/79))
+* `FIX`: warn once per illegal attribute name ([#79](https://github.com/nikku/saxen/pull/79))
 
 ### Breaking Changes
 

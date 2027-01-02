@@ -90,7 +90,7 @@ describe('elements', function() {
     xml: '<div></div >',
     expect: [
       [ 'openTag', 'div' ],
-      [ 'error', 'close tag' ],
+      [ 'error', 'mismatched closing tag' ],
     ]
   });
 
@@ -192,7 +192,7 @@ describe('elements', function() {
   test({
     xml: '<?>',
     expect: [
-      [ 'error', 'unclosed question' ],
+      [ 'error', 'unclosed tag' ],
     ],
   });
 
@@ -200,7 +200,7 @@ describe('elements', function() {
   test({
     xml: '</a>',
     expect: [
-      [ 'error', 'missing open tag' ],
+      [ 'error', 'unexpected closing tag' ],
     ],
   });
 
@@ -232,7 +232,7 @@ describe('elements', function() {
   test({
     xml: '<? QUESTION',
     expect: [
-      [ 'error', 'unclosed question', {
+      [ 'error', 'unclosed tag', {
         data: '<? QUESTION',
         line: 0,
         column: 0
@@ -271,7 +271,7 @@ describe('elements', function() {
   test({
     xml: '<=div></=div>',
     expect: [
-      [ 'error', 'illegal first char nodeName', {
+      [ 'error', 'illegal element name <=div>', {
         data: '<=div>',
         line: 0,
         column: 0
@@ -283,7 +283,7 @@ describe('elements', function() {
   test({
     xml: '<div=></div=>',
     expect: [
-      [ 'error', 'invalid nodeName' ],
+      [ 'error', 'illegal element name <div=>' ],
     ],
   });
 
@@ -332,7 +332,7 @@ describe('elements', function() {
   test({
     xml: '<☂/>',
     expect: [
-      [ 'error', 'illegal first char nodeName' ],
+      [ 'error', 'illegal element name <☂>' ],
     ],
   });
 
@@ -340,7 +340,7 @@ describe('elements', function() {
   test({
     xml: '<·a/>',
     expect: [
-      [ 'error', 'illegal first char nodeName' ],
+      [ 'error', 'illegal element name <·a>' ],
     ],
   });
 
@@ -348,7 +348,7 @@ describe('elements', function() {
   test({
     xml: '<\u0301a/>',
     expect: [
-      [ 'error', 'illegal first char nodeName' ],
+      [ 'error', 'illegal element name <\u0301a>' ],
     ],
   });
 
@@ -357,7 +357,7 @@ describe('elements', function() {
   test({
     xml: '<a☂/>',
     expect: [
-      [ 'error', 'invalid nodeName' ],
+      [ 'error', 'illegal element name <a☂>' ],
     ],
   });
 
@@ -365,7 +365,7 @@ describe('elements', function() {
   test({
     xml: '<a×b/>',
     expect: [
-      [ 'error', 'invalid nodeName' ],
+      [ 'error', 'illegal element name <a×b>' ],
     ],
   });
 
@@ -388,7 +388,7 @@ describe('elements', function() {
     expect: [
       [ 'openTag', 'a', {}, false ],
       [ 'openTag', 'b', {}, false ],
-      [ 'error', 'closing tag mismatch', { data: '</c>', line: 0, column: 6 } ],
+      [ 'error', 'mismatched closing tag', { data: '</c>', line: 0, column: 6 } ],
     ],
   });
 
@@ -460,7 +460,7 @@ describe('elements', function() {
     xml: '<root></rof</root>',
     expect: [
       [ 'openTag', 'root', {}, false ],
-      [ 'error', 'closing tag mismatch', { data: '</rof</root>', line: 0, column: 6 } ]
+      [ 'error', 'mismatched closing tag', { data: '</rof</root>', line: 0, column: 6 } ]
     ],
   });
 
@@ -483,7 +483,7 @@ describe('elements', function() {
   test({
     xml: 'a<root />',
     expect: [
-      [ 'warn', 'non-whitespace outside of root node', { data: 'a', line: 0, column: 0 } ],
+      [ 'warn', 'illegal text outside of root node', { data: 'a', line: 0, column: 0 } ],
       [ 'openTag', 'root' ],
       [ 'closeTag', 'root' ],
     ],
@@ -496,7 +496,7 @@ describe('elements', function() {
     expect: [
       [ 'openTag', 'root' ],
       [ 'closeTag', 'root' ],
-      [ 'warn', 'non-whitespace outside of root node', { data: 'a', line: 0, column: 8 } ],
+      [ 'warn', 'illegal text outside of root node', { data: 'a', line: 0, column: 8 } ],
     ],
   });
 
@@ -526,12 +526,12 @@ describe('elements', function() {
   });
 
 
-  // processing instruction + non-whitespace outside of root node
+  // processing instruction + illegal text outside of root node
   test({
     xml: '<?xml version="1.0" encoding="UTF-8"?>\na\n<root/>\n',
     expect: [
       [ 'question', '<?xml version="1.0" encoding="UTF-8"?>' ],
-      [ 'warn', 'non-whitespace outside of root node' ],
+      [ 'warn', 'illegal text outside of root node' ],
       [ 'openTag', 'root' ],
       [ 'closeTag', 'root' ]
     ],
@@ -579,7 +579,7 @@ describe('elements', function() {
   test({
     xml: '<root xmlns:xmlns="http://foo" a="B"></root>',
     expect: [
-      [ 'warn', 'illegal declaration of xmlns' ],
+      [ 'warn', 'illegal declaration of <xmlns:xmlns>' ],
       [ 'openTag', 'root', { a: 'B' } ],
       [ 'closeTag', 'root' ],
     ],
@@ -630,8 +630,8 @@ describe('elements', function() {
   test({
     xml: '<root attr1="first"attr2="second" attr1="a"b a="B" />',
     expect: [
-      [ 'warn', 'illegal character after attribute end' ],
-      [ 'warn', 'illegal character after attribute end' ],
+      [ 'warn', 'illegal character after attribute <attr1>' ],
+      [ 'warn', 'illegal character after attribute <attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -642,7 +642,7 @@ describe('elements', function() {
   test({
     xml: '<root =attr1="first" a="B" />',
     expect: [
-      [ 'warn', 'illegal first char attribute name' ],
+      [ 'warn', 'illegal attribute name <=attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -652,18 +652,18 @@ describe('elements', function() {
   test({
     xml: '<root .attr1="first" a="B" />',
     expect: [
-      [ 'warn', 'illegal first char attribute name' ],
+      [ 'warn', 'illegal attribute name <.attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
   });
 
 
-  // attributes / warnings / open - close missmatch
+  // attributes / warnings / open - close mismatch
   test({
     xml: '<root a="B" attr1="first\' />',
     expect: [
-      [ 'warn', 'attribute value quote missmatch' ],
+      [ 'warn', 'mismatched quotes for attribute <attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -674,18 +674,18 @@ describe('elements', function() {
   test({
     xml: '<root a="B" attr1="first />',
     expect: [
-      [ 'warn', 'missing closing quotes' ],
+      [ 'warn', 'missing closing quote for attribute <attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
   });
 
 
-  // attributes / warnings / open - close missmatch
+  // attributes / warnings / open - close mismatch
   test({
     xml: '<root attr1=\'first" a="B" />',
     expect: [
-      [ 'warn', 'attribute value quote missmatch' ],
+      [ 'warn', 'mismatched quotes for attribute <attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -696,8 +696,8 @@ describe('elements', function() {
   test({
     xml: '<root $attr1="first" ☂attr1="first" attr2="second"/>',
     expect: [
-      [ 'warn', 'illegal first char attribute name' ],
-      [ 'warn', 'illegal first char attribute name' ],
+      [ 'warn', 'illegal attribute name <$attr1>' ],
+      [ 'warn', 'illegal attribute name <☂attr1>' ],
       [ 'openTag', 'root', { attr2: 'second' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -718,7 +718,7 @@ describe('elements', function() {
   test({
     xml: '<root <attr1="first" attr2="second"/>',
     expect: [
-      [ 'warn', 'illegal first char attribute name' ],
+      [ 'warn', 'illegal attribute name <<attr1>' ],
       [ 'openTag', 'root', { attr2: 'second' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -729,7 +729,18 @@ describe('elements', function() {
   test({
     xml: '<root attr1☂="first" attr2="second"/>',
     expect: [
-      [ 'warn', 'illegal attribute name char' ],
+      [ 'warn', 'illegal attribute name <attr1☂>' ],
+      [ 'openTag', 'root', { attr2: 'second' }, true ],
+      [ 'closeTag', 'root', true ],
+    ],
+  });
+
+
+  // attributes / warnings / multiple illegal attribute name chars
+  test({
+    xml: '<root $attr$$="first" attr2="second"/>',
+    expect: [
+      [ 'warn', 'illegal attribute name <$attr$$>' ],
       [ 'openTag', 'root', { attr2: 'second' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -783,7 +794,7 @@ describe('elements', function() {
   test({
     xml: '<root ·attr1="first" attr2="second"/>',
     expect: [
-      [ 'warn', 'illegal first char attribute name' ],
+      [ 'warn', 'illegal attribute name <·attr1>' ],
       [ 'openTag', 'root', { attr2: 'second' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -794,7 +805,7 @@ describe('elements', function() {
   test({
     xml: '<root a×b="first" attr2="second"/>',
     expect: [
-      [ 'warn', 'illegal attribute name char' ],
+      [ 'warn', 'illegal attribute name <a×b>' ],
       [ 'openTag', 'root', { attr2: 'second' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -856,7 +867,7 @@ describe('elements', function() {
   test({
     xml: '<root a = value b = "B"/>',
     expect: [
-      [ 'warn', 'missing attribute value quotes' ],
+      [ 'warn', 'missing quotes for attribute <a>' ],
       [ 'openTag', 'root', { b: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -866,7 +877,7 @@ describe('elements', function() {
   test({
     xml: '<root a = b="B" c="C"/>',
     expect: [
-      [ 'warn', 'missing attribute value quotes' ],
+      [ 'warn', 'missing quotes for attribute <a>' ],
       [ 'openTag', 'root', { c: 'C' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -877,7 +888,7 @@ describe('elements', function() {
   test({
     xml: '<root a = />',
     expect: [
-      [ 'warn', 'missing attribute value quotes' ],
+      [ 'warn', 'missing quotes for attribute <a>' ],
       [ 'openTag', 'root', {}, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -888,7 +899,7 @@ describe('elements', function() {
   test({
     xml: '<root attr1 a="B"/>',
     expect: [
-      [ 'warn', 'missing attribute value' ],
+      [ 'warn', 'missing value for attribute <attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -898,7 +909,7 @@ describe('elements', function() {
   test({
     xml: '<root attr1\na="B"/>',
     expect: [
-      [ 'warn', 'missing attribute value' ],
+      [ 'warn', 'missing value for attribute <attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -909,7 +920,7 @@ describe('elements', function() {
   test({
     xml: '<root attr1=value a="B" />',
     expect: [
-      [ 'warn', 'missing attribute value quotes' ],
+      [ 'warn', 'missing quotes for attribute <attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -920,7 +931,7 @@ describe('elements', function() {
   test({
     xml: '<root attr1=value\na="B" />',
     expect: [
-      [ 'warn', 'missing attribute value quotes' ],
+      [ 'warn', 'missing quotes for attribute <attr1>' ],
       [ 'openTag', 'root', { a: 'B' }, true ],
       [ 'closeTag', 'root', true ],
     ],
@@ -1019,7 +1030,7 @@ describe('elements', function() {
         ns: ns,
         expect: [
           [ 'openTag', 'r' ],
-          [ 'error', 'invalid character reference' ],
+          [ 'error', 'illegal character reference' ],
         ],
       });
 
@@ -1028,7 +1039,7 @@ describe('elements', function() {
         xml: '<r a="' + ref + '"/>',
         ns: ns,
         expect: [
-          [ 'error', 'invalid character reference' ],
+          [ 'error', 'illegal character reference' ],
         ],
       });
 
@@ -1037,7 +1048,7 @@ describe('elements', function() {
         xml: '<r xmlns="' + ref + '"/>',
         ns: ns,
         expect: [
-          [ 'error', 'invalid character reference' ],
+          [ 'error', 'illegal character reference' ],
         ],
       });
     });
@@ -1053,7 +1064,7 @@ describe('elements', function() {
       [ 'openTag', 'div' ],
       [ 'text', 'foo' ],
       [ 'closeTag', 'div' ],
-      [ 'error', 'closing tag mismatch' ],
+      [ 'error', 'mismatched closing tag' ],
     ]
   });
 
@@ -1236,7 +1247,7 @@ describe('elements', function() {
       [ 'openTag', 'root' ],
       [ 'text', '\n' ],
       [ 'closeTag', 'root' ],
-      [ 'warn', 'non-whitespace outside of root node', { line: 1, column: 7, data: 'a' } ],
+      [ 'warn', 'illegal text outside of root node', { line: 1, column: 7, data: 'a' } ],
     ],
   });
 
@@ -1536,7 +1547,7 @@ describe('elements', function() {
     ns: true,
     expect: [
       [ 'openTag', 'ns0:foo' ],
-      [ 'error', 'missing namespace on <bar:unknown>', {
+      [ 'error', 'missing namespace for prefix <bar>', {
         data: '<bar:unknown />',
         line: 0,
         column: 24
@@ -1558,7 +1569,7 @@ describe('elements', function() {
     ns: true,
     expect: [
       [ 'openTag', 'ns0:foo' ],
-      [ 'error', 'missing namespace on <__proto__:unknown>' ]
+      [ 'error', 'missing namespace for prefix <__proto__>' ]
     ],
   });
 
@@ -1572,7 +1583,7 @@ describe('elements', function() {
     ns: true,
     expect: [
       [ 'openTag', 'ns0:foo' ],
-      [ 'error', 'missing namespace on <constructor:unknown>' ]
+      [ 'error', 'missing namespace for prefix <constructor>' ]
     ],
   });
 
@@ -1690,7 +1701,7 @@ describe('elements', function() {
     xml: '<foo xmlns:xml="http://foo" b:a="1" xmlns:xml="http://bar"><bar /></foo>',
     ns: true,
     expect: [
-      [ 'error', 'illegal value of xmlns:xml' ],
+      [ 'error', 'illegal declaration of <xmlns:xml>' ],
     ],
   });
 
@@ -1701,7 +1712,7 @@ describe('elements', function() {
     ns: true,
     expect: [
       [ 'openTag', 'ns0:root' ],
-      [ 'error', 'missing namespace on <xmlns:bar>' ],
+      [ 'error', 'missing namespace for prefix <xmlns>' ],
     ],
   });
 
@@ -1711,9 +1722,9 @@ describe('elements', function() {
     xml: '<root xmlns="http://foo" xmlns:xmlns="http://bar"><xmlns:bar /></root>',
     ns: true,
     expect: [
-      [ 'warn', 'illegal declaration of xmlns' ],
+      [ 'warn', 'illegal declaration of <xmlns:xmlns>' ],
       [ 'openTag', 'ns0:root' ],
-      [ 'error', 'missing namespace on <xmlns:bar>' ],
+      [ 'error', 'missing namespace for prefix <xmlns>' ],
     ],
   });
 
@@ -1736,7 +1747,7 @@ describe('elements', function() {
     ),
     ns: true,
     expect: [
-      [ 'error', 'invalid nodeName' ],
+      [ 'error', 'illegal element name <a$uri:foo>' ],
     ],
   });
 
@@ -2310,7 +2321,7 @@ describe('elements', function() {
     xml: '<root xmlns:a="http://my" xmlns:b="http://my" a:id="A" b:id="B" />',
     ns: true,
     expect: [
-      [ 'warn', 'attribute <b:id> already defined' ],
+      [ 'warn', 'duplicate attribute <b:id>' ],
       [ 'openTag', 'root', {
         'xmlns:a': 'http://my',
         'xmlns:b': 'http://my',
@@ -2327,7 +2338,7 @@ describe('elements', function() {
     ns: true,
     expect: [
       [ 'openTag', 'root', { 'xmlns:a': 'http://my', 'xmlns:b': 'http://my' } ],
-      [ 'warn', 'attribute <b:id> already defined' ],
+      [ 'warn', 'duplicate attribute <b:id>' ],
       [ 'openTag', 'child', { 'a:id': 'A' } ],
       [ 'closeTag', 'child' ],
       [ 'closeTag', 'root' ]
@@ -2395,7 +2406,7 @@ describe('elements', function() {
     xml: '<e:root xmlns:e="http://extensions" xmlns:e="http://other" />',
     ns: true,
     expect: [
-      [ 'warn', 'attribute <xmlns:e> already defined' ],
+      [ 'warn', 'duplicate attribute <xmlns:e>' ],
       [ 'openTag', 'e:root', { 'xmlns:e': 'http://extensions' } ],
       [ 'closeTag', 'e:root' ]
     ],
@@ -2407,7 +2418,7 @@ describe('elements', function() {
     xml: '<root xmlns="http://extensions" xmlns="http://other" />',
     ns: true,
     expect: [
-      [ 'warn', 'attribute <xmlns> already defined' ],
+      [ 'warn', 'duplicate attribute <xmlns>' ],
       [ 'openTag', 'ns0:root', { xmlns: 'http://extensions' } ],
       [ 'closeTag', 'ns0:root' ]
     ],
@@ -2418,7 +2429,7 @@ describe('elements', function() {
   test({
     xml: '<root a="A" a="B" />',
     expect: [
-      [ 'warn', 'attribute <a> already defined' ],
+      [ 'warn', 'duplicate attribute <a>' ],
       [ 'openTag', 'root', { a: 'A' } ],
       [ 'closeTag', 'root' ]
     ],
@@ -2430,7 +2441,7 @@ describe('elements', function() {
     xml: '<root xmlns="http://extensions" a="A" a="B" />',
     ns: true,
     expect: [
-      [ 'warn', 'attribute <a> already defined' ],
+      [ 'warn', 'duplicate attribute <a>' ],
       [ 'openTag', 'ns0:root', { xmlns: 'http://extensions', a: 'A' } ],
       [ 'closeTag', 'ns0:root' ]
     ],
@@ -2442,7 +2453,7 @@ describe('elements', function() {
     xml: '<root xmlns="http://extensions" xmlns:bar="http://bar" bar:a="A" bar:a="B" />',
     ns: true,
     expect: [
-      [ 'warn', 'attribute <bar:a> already defined' ],
+      [ 'warn', 'duplicate attribute <bar:a>' ],
       [ 'openTag', 'ns0:root', {
         xmlns: 'http://extensions',
         'xmlns:bar': 'http://bar',
@@ -2486,10 +2497,10 @@ describe('elements', function() {
     ns: true,
     expect: [
       [ 'openTag', 'doc', {}, false ],
-      [ 'warn', 'missing attribute value quotes' ],
+      [ 'warn', 'missing quotes for attribute <fo>' ],
       [ 'openTag', 'element', {}, false ],
       [ 'text', 'o="FOO" bar="BAR" />' ],
-      [ 'error', 'closing tag mismatch' ],
+      [ 'error', 'mismatched closing tag' ],
     ],
   });
 
@@ -2502,7 +2513,7 @@ describe('elements', function() {
       [ 'openTag', 'doc', {}, false ],
       [ 'openTag', 'element', { foo: 'FOO' }, false ],
       [ 'text', '> bar="BAR" />' ],
-      [ 'error', 'closing tag mismatch' ]
+      [ 'error', 'mismatched closing tag' ]
     ],
   });
 
@@ -2515,7 +2526,7 @@ describe('elements', function() {
       [ 'openTag', 'doc', {}, false ],
       [ 'openTag', 'element', { foo: 'FOO' }, false ],
       [ 'text', ' bar="BAR" />' ],
-      [ 'error', 'closing tag mismatch' ]
+      [ 'error', 'mismatched closing tag' ]
     ],
   });
 
@@ -2542,7 +2553,7 @@ describe('elements', function() {
       [ 'openTag', 'doc', {}, false ],
       [ 'openTag', 'element', {}, false ],
       [ 'text', '/>' ],
-      [ 'error', 'closing tag mismatch' ]
+      [ 'error', 'mismatched closing tag' ]
     ],
   });
 
@@ -2660,7 +2671,7 @@ describe('elements', function() {
       [ 'openTag', 'doc', {}, false ],
       [ 'openTag', 'element', { foo: "FO'O" }, false ],
       [ 'text', ' bar="BAR" />' ],
-      [ 'error', 'closing tag mismatch' ]
+      [ 'error', 'mismatched closing tag' ]
     ],
   });
 
@@ -2672,7 +2683,7 @@ describe('elements', function() {
       [ 'openTag', 'doc', {}, false ],
       [ 'openTag', 'element', { foo: 'FO"O' }, false ],
       [ 'text', ' bar="BAR" />' ],
-      [ 'error', 'closing tag mismatch' ]
+      [ 'error', 'mismatched closing tag' ]
     ],
   });
 
@@ -2684,7 +2695,7 @@ describe('elements', function() {
       [ 'openTag', 'doc', {}, false ],
       [ 'openTag', 'element', { foo: "FO'O" }, false ],
       [ 'text', ' bar="BAR" />' ],
-      [ 'error', 'closing tag mismatch' ]
+      [ 'error', 'mismatched closing tag' ]
     ],
   });
 
@@ -2730,7 +2741,7 @@ describe('elements', function() {
     ns: true,
     expect: [
       [ 'openTag', 'doc', {}, false ],
-      [ 'warn', 'missing closing quotes' ],
+      [ 'warn', 'missing closing quote for attribute <foo>' ],
       [ 'openTag', 'element', {}, false ],
       [ 'error', 'unexpected end of file' ]
     ],
@@ -2742,7 +2753,7 @@ describe('elements', function() {
     ns: true,
     expect: [
       [ 'openTag', 'doc', {}, false ],
-      [ 'warn', 'missing closing quotes' ],
+      [ 'warn', 'missing closing quote for attribute <foo>' ],
       [ 'openTag', 'element', {}, false ],
       [ 'error', 'unexpected end of file' ]
     ],
@@ -2841,7 +2852,7 @@ describe('elements', function() {
       [ 'openTag', 'root' ],
       [ 'openTag', 'atom:x' ],
       [ 'closeTag', 'atom:x' ],
-      [ 'error', 'missing namespace on <b:y>' ],
+      [ 'error', 'missing namespace for prefix <b>' ],
     ],
   });
 
