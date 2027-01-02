@@ -6,6 +6,12 @@ All notable changes to [saxen](https://github.com/nikku/saxen) are documented he
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FEAT`: reject malformed namespaced names in namespace mode ([#78](https://github.com/nikku/saxen/pull/78))
+
+### Breaking Changes
+
+* In namespace mode, namespaced names must consist of a prefix and a local part ([spec](https://www.w3.org/TR/xml-names/#ns-qualnames)). Elements such as `<a:b:c />`, `<a: />` or `<:b />` are reported as an error; attributes and namespace declarations are skipped with a warning.
+
 ## 14.0.0
 
 * `FEAT`: do not return errors from `Parser#parse` and `Parser#end` ([#68](https://github.com/nikku/saxen/pull/68))

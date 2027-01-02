@@ -1164,7 +1164,7 @@ describe('elements', function() {
 
 
   test({
-    xml: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:="http://search.yahoo.com/mrss/" id="aa" :title="bb"><:text/></feed>',
+    xml: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:m="http://search.yahoo.com/mrss/" id="aa" m:title="bb"><m:text/></feed>',
     ns: true,
     expect: [
       [ 'openTag', 'atom:feed', { id: 'aa', 'media:title': 'bb' } ],
@@ -1192,8 +1192,8 @@ describe('elements', function() {
   test({
     xml: (
       '<feed xmlns="http://www.w3.org/2005/Atom" \r\n' +
-      '      xmlns:="http://search.yahoo.com/mrss/" id="aa" :title="bb">\r' +
-      '  <:text/>\n' +
+      '      xmlns:m="http://search.yahoo.com/mrss/" id="aa" m:title="bb">\r' +
+      '  <m:text/>\n' +
       '</feed>'
     ),
     ns: true,
@@ -1201,11 +1201,11 @@ describe('elements', function() {
       [ 'openTag', 'atom:feed', { id: 'aa', 'media:title': 'bb' }, false, {
         line: 0,
         column: 0,
-        data: '<feed xmlns="http://www.w3.org/2005/Atom" \r\n      xmlns:="http://search.yahoo.com/mrss/" id="aa" :title="bb">'
+        data: '<feed xmlns="http://www.w3.org/2005/Atom" \r\n      xmlns:m="http://search.yahoo.com/mrss/" id="aa" m:title="bb">'
       } ],
       [ 'text', '\r  ' ],
-      [ 'openTag', 'media:text', {}, true, { line: 2, column: 2, data: '<:text/>' } ],
-      [ 'closeTag', 'media:text', true, { line: 2, column: 2, data: '<:text/>' } ],
+      [ 'openTag', 'media:text', {}, true, { line: 2, column: 2, data: '<m:text/>' } ],
+      [ 'closeTag', 'media:text', true, { line: 2, column: 2, data: '<m:text/>' } ],
       [ 'text', '\n' ],
       [ 'closeTag', 'atom:feed', false, {
         line: 3,
@@ -1244,8 +1244,8 @@ describe('elements', function() {
   // context without whitespace
   test({
     xml: (
-      '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:="http://search.yahoo.com/mrss/" id="aa" :title="bb">' +
-        '<:text/>' +
+      '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:m="http://search.yahoo.com/mrss/" id="aa" m:title="bb">' +
+        '<m:text/>' +
       '</feed>'
     ),
     ns: true,
@@ -1253,13 +1253,13 @@ describe('elements', function() {
       [ 'openTag', 'atom:feed', { id: 'aa', 'media:title': 'bb' }, false, {
         line: 0,
         column: 0,
-        data: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:="http://search.yahoo.com/mrss/" id="aa" :title="bb">'
+        data: '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:m="http://search.yahoo.com/mrss/" id="aa" m:title="bb">'
       } ],
-      [ 'openTag', 'media:text', {}, true, { line: 0, column: 101, data: '<:text/>' } ],
-      [ 'closeTag', 'media:text', true, { line: 0, column: 101, data: '<:text/>' } ],
+      [ 'openTag', 'media:text', {}, true, { line: 0, column: 103, data: '<m:text/>' } ],
+      [ 'closeTag', 'media:text', true, { line: 0, column: 103, data: '<m:text/>' } ],
       [ 'closeTag', 'atom:feed', false, {
         line: 0,
-        column: 109,
+        column: 112,
         data: '</feed>'
       } ],
     ],
@@ -1737,6 +1737,147 @@ describe('elements', function() {
     ns: true,
     expect: [
       [ 'error', 'invalid nodeName' ],
+    ],
+  });
+
+
+  // malformed prefixed element name / multiple colons
+  test({
+    xml: '<root xmlns:foo="http://foo"><foo:bar:baz /></root>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'root' ],
+      [ 'error', 'illegal element name <foo:bar:baz>' ],
+    ],
+  });
+
+
+  // malformed prefixed attribute name / multiple colons
+  test({
+    xml: '<root xmlns:foo="http://foo" foo:bar:baz="A" foo:ok="B" />',
+    ns: true,
+    expect: [
+      [ 'warn', 'illegal attribute name <foo:bar:baz>' ],
+      [ 'openTag', 'root', { 'xmlns:foo': 'http://foo', 'foo:ok': 'B' } ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
+
+  // malformed prefixed element name / empty prefix
+  test({
+    xml: '<root xmlns:foo="http://foo"><:bar /></root>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'root' ],
+      [ 'error', 'illegal element name <:bar>' ],
+    ],
+  });
+
+
+  // malformed prefixed attribute name / empty prefix
+  test({
+    xml: '<root xmlns:foo="http://foo" :bar="A" foo:ok="B" />',
+    ns: true,
+    expect: [
+      [ 'warn', 'illegal attribute name <:bar>' ],
+      [ 'openTag', 'root', { 'xmlns:foo': 'http://foo', 'foo:ok': 'B' } ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
+
+  // malformed prefixed element name / empty local part
+  test({
+    xml: '<root xmlns:foo="http://foo"><foo: /></root>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'root' ],
+      [ 'error', 'illegal element name <foo:>' ],
+    ],
+  });
+
+
+  // malformed prefixed attribute name / empty local part
+  test({
+    xml: '<root xmlns:foo="http://foo" foo:="A" foo:ok="B" />',
+    ns: true,
+    expect: [
+      [ 'warn', 'illegal attribute name <foo:>' ],
+      [ 'openTag', 'root', { 'xmlns:foo': 'http://foo', 'foo:ok': 'B' } ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
+
+  // malformed prefixed element name / illegal first char of local part
+  test({
+    xml: '<root xmlns:foo="http://foo"><foo:1 /></root>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'root' ],
+      [ 'error', 'illegal element name <foo:1>' ],
+    ],
+  });
+
+
+  // malformed prefixed attribute name / illegal first char of local part
+  test({
+    xml: '<root xmlns:foo="http://foo" foo:1="A" foo:ok="B" />',
+    ns: true,
+    expect: [
+      [ 'warn', 'illegal attribute name <foo:1>' ],
+      [ 'openTag', 'root', { 'xmlns:foo': 'http://foo', 'foo:ok': 'B' } ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
+
+  // malformed namespace declaration / multiple colons
+  test({
+    xml: '<root xmlns:foo:bar="http://foo" a="A" />',
+    ns: true,
+    expect: [
+      [ 'warn', 'illegal attribute name <xmlns:foo:bar>' ],
+      [ 'openTag', 'root', { a: 'A' } ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
+
+  // malformed namespace declaration / empty prefix
+  test({
+    xml: '<root xmlns:="http://foo" a="A" />',
+    ns: true,
+    expect: [
+      [ 'warn', 'illegal attribute name <xmlns:>' ],
+      [ 'openTag', 'root', { a: 'A' } ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
+
+  // malformed namespace declaration / illegal first char of prefix
+  test({
+    xml: '<root xmlns:1="http://foo" a="A" />',
+    ns: true,
+    expect: [
+      [ 'warn', 'illegal attribute name <xmlns:1>' ],
+      [ 'openTag', 'root', { a: 'A' } ],
+      [ 'closeTag', 'root' ],
+    ],
+  });
+
+
+  // non-ASCII first char of local part
+  test({
+    xml: '<root xmlns:foo="http://foo" foo:\u{10000}="A"><foo:\u00E9 /></root>',
+    ns: true,
+    expect: [
+      [ 'openTag', 'root', { 'xmlns:foo': 'http://foo', 'foo:\u{10000}': 'A' } ],
+      [ 'openTag', 'foo:\u00E9' ],
+      [ 'closeTag', 'foo:\u00E9' ],
+      [ 'closeTag', 'root' ],
     ],
   });
 
